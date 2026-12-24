@@ -4,7 +4,13 @@
 
 A small background module for modded Nintendo Switch consoles that undoes airplane mode, so the console stays reachable. It comes with an optional Ultrahand overlay, **BT Switch**, that turns off Bluetooth only.
 
-I made it for a console whose play time is managed remotely by a parent: turning on airplane mode was an easy way to cut the connection.
+## Why it exists
+
+It is meant for consoles with **remote parental controls**, where a parent sets or stops play time from a phone or computer. I use it with PlayGuard and its remote access (Boréale agent).
+
+Those controls only work while the console is online. A child can turn on airplane mode and take the console offline on purpose, so the parent's commands no longer arrive. Always Online prevents that: within about 10 seconds airplane mode is undone and the console can be reached again.
+
+It is not a parental control by itself: it sets no time limits and blocks no games. It only keeps the connection available to the tool that does. It also cannot help if the router is off, the saved Wi-Fi network is deleted, or someone removes the module from the SD card.
 
 | Installer | BT Switch page | BT Switch overlay |
 |---|---|---|

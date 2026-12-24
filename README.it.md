@@ -4,7 +4,13 @@
 
 Un piccolo modulo per Nintendo Switch modificate che annulla la modalità aereo, così la console resta raggiungibile. Comprende un overlay facoltativo per Ultrahand, **BT Switch**, che spegne solo il Bluetooth.
 
-L'ho fatto per una console il cui tempo di gioco è gestito a distanza da un genitore: attivare la modalità aereo era un modo facile per tagliare il collegamento.
+## Perché esiste
+
+È pensato per le console con un **controllo parentale da remoto**, dove il genitore imposta o ferma il tempo di gioco dal telefono o dal computer. Io lo uso con PlayGuard e il suo accesso remoto (agente Boréale).
+
+Quei controlli funzionano solo se la console è in rete. Un bambino può attivare la modalità aereo e mettere apposta la console offline, così i comandi del genitore non arrivano più. Always Online serve a evitarlo: entro circa 10 secondi la modalità aereo viene annullata e la console torna raggiungibile.
+
+Da solo non è un controllo parentale: non mette limiti di tempo e non blocca i giochi. Mantiene solo il collegamento per lo strumento che lo fa. Non può fare nulla se il router è spento, se la rete Wi-Fi salvata viene cancellata o se qualcuno toglie il modulo dalla SD.
 
 | Installer | Pagina di BT Switch | Overlay BT Switch |
 |---|---|---|
