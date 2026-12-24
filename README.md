@@ -1,0 +1,90 @@
+# Always Online
+
+*[Leggi in italiano](README.it.md)*
+
+A small background module for modded Nintendo Switch consoles that undoes airplane mode, so the console stays reachable. It comes with an optional Ultrahand overlay, **BT Switch**, that turns off Bluetooth only.
+
+I made it for a console whose play time is managed remotely by a parent: turning on airplane mode was an easy way to cut the connection.
+
+| Installer | BT Switch page | BT Switch overlay |
+|---|---|---|
+| ![Installer](docs/installer.png) | ![BT Switch page](docs/bt-switch-page.png) | ![Overlay](docs/overlay.png) |
+
+## What it does
+
+**Always Online**
+- Every 10 seconds it checks whether airplane mode is on. If so, it turns Wi-Fi, Bluetooth and NFC back on, along with their saved settings.
+- If only Bluetooth is off, it leaves it alone.
+- It does not choose or change Wi-Fi networks. If no known network is in range, the console stays offline.
+
+**BT Switch** (optional)
+- An overlay that turns Bluetooth off and on without touching Wi-Fi. Useful to keep unwanted controllers from connecting.
+- With Bluetooth off, *all* wireless controllers and headphones disconnect. To turn it on again, use attached Joy-Con, the built-in controls of a Switch Lite, or the touch screen.
+
+The two parts are independent: install either one, or both.
+
+## Requirements
+
+- Nintendo Switch with [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere)
+- A homebrew launcher, to open the installer
+- For BT Switch only: nx-ovlloader and Ultrahand (or Tesla Menu)
+
+## Install
+
+1. Download `Always-Online.nro` from the **Releases** page and copy it to the `switch` folder of the SD card.
+2. Open it and press **A**, then restart the console.
+3. Optional: press **R** for BT Switch, then **A** to install it. No restart needed.
+
+Prefer to do it by hand? Extract `Always-Online-manual.zip` to the root of the SD card and restart. For the overlay, copy `bt-switch.ovl` to `switch/.overlays`.
+
+The installer speaks English, Italian, French, German, Spanish, Portuguese and Dutch. Press **-** to change language.
+
+## Use
+
+| I want to | How |
+|---|---|
+| Turn off Bluetooth only | Ultrahand > BT Switch > **A** on "Bluetooth" |
+| Pause Always Online, **for example on a flight** | Create an empty file `config/always-online/pause.txt` on the SD card. Delete it to resume |
+| See what it is doing | Read `config/always-online/status.txt` |
+| Uninstall | Open the installer and press **X**, then restart |
+
+> **On a plane:** pause or uninstall Always Online before the flight. Otherwise airplane mode will not stay on.
+
+### PIN protection
+
+If the console has a parental controls PIN, the installer asks whether that PIN should be required to uninstall Always Online. It is your choice, and it only covers the installer: anyone who can reach the files on the SD card can still remove the module. BT Switch never asks for a PIN.
+
+## If the console does not start
+
+Turn it off, put the SD card in a computer and delete the folder `atmosphere/contents/4200000000A1F0FF`.
+
+## How it works
+
+The module has a 16 KB stack, uses no heap and sleeps between checks. It asks `nifm` whether wireless communication is on, and turns it back on when needed; `set:sys` restores the saved settings and `btm:sys` turns the Bluetooth radio back on.
+
+When BT Switch turns Bluetooth off it leaves a marker file, `config/bt-switch/bluetooth_off.txt`. While it exists, Always Online restores Wi-Fi but not Bluetooth.
+
+It only writes files to the SD card and changes those wireless settings. It does not connect to any server and collects no data.
+
+## Build
+
+You need devkitPro (devkitA64, libnx, switch-tools), clang with lld, Python 3 and zip.
+
+```sh
+cp /path/to/libnx-sources/nx/data/default_font.bin .
+./build.sh
+```
+
+The files end up in `build/`. The release files were built with a toolchain assembled from the official newlib, libnx and switch-tools sources. **The default devkitPro settings in `build.sh` have not been tried yet**, so reports are welcome. Code comments are in Italian.
+
+## Disclaimer
+
+Use it at your own risk. This project is not affiliated with Nintendo, nor with the authors of Atmosphère, Ultrahand or the other tools mentioned.
+
+## License and credits
+
+[GPLv2](LICENSE). By sobraghe.
+
+- [libtesla](https://github.com/WerWolv/libtesla) by WerWolv (GPLv2), included in `bt-switch/libtesla`
+- [stb_truetype](https://github.com/nothings/stb) by Sean Barrett (public domain / MIT)
+- [libnx](https://github.com/switchbrew/libnx) by switchbrew and contributors (ISC)

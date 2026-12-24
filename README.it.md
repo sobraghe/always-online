@@ -1,0 +1,90 @@
+# Always Online
+
+*[Read in English](README.md)*
+
+Un piccolo modulo per Nintendo Switch modificate che annulla la modalità aereo, così la console resta raggiungibile. Comprende un overlay facoltativo per Ultrahand, **BT Switch**, che spegne solo il Bluetooth.
+
+L'ho fatto per una console il cui tempo di gioco è gestito a distanza da un genitore: attivare la modalità aereo era un modo facile per tagliare il collegamento.
+
+| Installer | Pagina di BT Switch | Overlay BT Switch |
+|---|---|---|
+| ![Installer](docs/installer.png) | ![Pagina di BT Switch](docs/bt-switch-page.png) | ![Overlay](docs/overlay.png) |
+
+## Cosa fa
+
+**Always Online**
+- Ogni 10 secondi controlla se la modalità aereo è attiva. Se lo è, riaccende Wi-Fi, Bluetooth e NFC, con le loro impostazioni salvate.
+- Se è spento solo il Bluetooth, non lo tocca.
+- Non sceglie e non cambia le reti Wi-Fi. Se non c'è una rete conosciuta, la console resta scollegata.
+
+**BT Switch** (facoltativo)
+- Un overlay che spegne e riaccende il Bluetooth senza toccare il Wi-Fi. Serve a evitare che si colleghino controller indesiderati.
+- Col Bluetooth spento si scollegano *tutti* i controller e le cuffie senza fili. Per riaccenderlo usa i Joy-Con agganciati, i comandi della Switch Lite o lo schermo touch.
+
+Le due parti sono indipendenti: puoi installarne una sola o tutte e due.
+
+## Cosa serve
+
+- Nintendo Switch con [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere)
+- Un launcher di homebrew, per aprire l'installer
+- Solo per BT Switch: nx-ovlloader e Ultrahand (o Tesla Menu)
+
+## Installazione
+
+1. Scarica `Always-Online.nro` dalla pagina **Releases** e copialo nella cartella `switch` della SD.
+2. Aprilo e premi **A**, poi riavvia la console.
+3. Facoltativo: premi **R** per BT Switch, poi **A** per installarlo. Non serve riavviare.
+
+Preferisci farlo a mano? Estrai `Always-Online-manual.zip` nella radice della SD e riavvia. Per l'overlay, copia `bt-switch.ovl` in `switch/.overlays`.
+
+L'installer è in italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Con **-** cambi lingua.
+
+## Uso
+
+| Voglio | Come |
+|---|---|
+| Spegnere solo il Bluetooth | Ultrahand > BT Switch > **A** su "Bluetooth" |
+| Mettere in pausa Always Online, **per esempio in aereo** | Crea un file vuoto `config/always-online/pause.txt` sulla SD. Cancellalo per riprendere |
+| Vedere cosa sta facendo | Leggi `config/always-online/status.txt` |
+| Disinstallare | Apri l'installer e premi **X**, poi riavvia |
+
+> **In aereo:** metti in pausa o disinstalla Always Online prima del volo. Altrimenti la modalità aereo non resta attiva.
+
+### Protezione con PIN
+
+Se la console ha un PIN del controllo parentale, l'installer chiede se richiederlo per disinstallare Always Online. La scelta è tua e vale solo per l'installer: chi può accedere ai file della SD può comunque togliere il modulo. BT Switch non chiede mai il PIN.
+
+## Se la console non si avvia
+
+Spegnila, metti la SD in un computer e cancella la cartella `atmosphere/contents/4200000000A1F0FF`.
+
+## Come funziona
+
+Il modulo ha uno stack di 16 KB, non usa memoria dinamica e dorme fra un controllo e l'altro. Chiede a `nifm` se la comunicazione senza fili è attiva e, se serve, la riaccende; `set:sys` ripristina le impostazioni salvate e `btm:sys` riaccende la radio Bluetooth.
+
+Quando BT Switch spegne il Bluetooth lascia un file, `config/bt-switch/bluetooth_off.txt`. Finché esiste, Always Online ripristina il Wi-Fi ma non il Bluetooth.
+
+Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Non si collega a nessun server e non raccoglie dati.
+
+## Compilazione
+
+Servono devkitPro (devkitA64, libnx, switch-tools), clang con lld, Python 3 e zip.
+
+```sh
+cp /percorso/dei/sorgenti/libnx/nx/data/default_font.bin .
+./build.sh
+```
+
+I file finiscono in `build/`. Quelli della Release sono stati compilati con strumenti costruiti dai sorgenti ufficiali di newlib, libnx e switch-tools. **Le impostazioni predefinite di `build.sh` per devkitPro non sono ancora state provate**: segnalazioni benvenute. I commenti nel codice sono in italiano.
+
+## Avvertenza
+
+Si usa a proprio rischio. Il progetto non è affiliato a Nintendo né agli autori di Atmosphère, Ultrahand o degli altri strumenti citati.
+
+## Licenza e crediti
+
+[GPLv2](LICENSE). Di sobraghe.
+
+- [libtesla](https://github.com/WerWolv/libtesla) di WerWolv (GPLv2), inclusa in `bt-switch/libtesla`
+- [stb_truetype](https://github.com/nothings/stb) di Sean Barrett (pubblico dominio / MIT)
+- [libnx](https://github.com/switchbrew/libnx) di switchbrew e collaboratori (ISC)
