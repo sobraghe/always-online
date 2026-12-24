@@ -12,6 +12,10 @@ It is meant for consoles with **remote parental controls**, where a parent sets 
 
 Those controls only work while the console is online. A child can turn on airplane mode and take the console offline on purpose, so the parent's commands no longer arrive. Always Online prevents that: within about 10 seconds airplane mode is undone and the console can be reached again.
 
+![Example of a remote control panel: today's time, history and daily limits](docs/panel-example.png)
+
+*Example: my personal web panel (in Italian), which controls PlayGuard remotely through an MQTT broker (flespi). From left: today's time, play history, daily limits. Demo data. The panel is not part of this project.*
+
 It is not a parental control by itself: it sets no time limits and blocks no games. It only keeps the connection available to the tool that does. It also cannot help if the router is off, the saved Wi-Fi network is deleted, or someone removes the module from the SD card.
 
 | Installer | BT Switch page | BT Switch overlay |
