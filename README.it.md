@@ -12,7 +12,7 @@ Un piccolo modulo per Nintendo Switch modificate che annulla la modalità aereo,
 
 Quei controlli funzionano solo se la console è in rete. Un bambino può attivare la modalità aereo e mettere apposta la console offline, così i comandi del genitore non arrivano più. Always Online serve a evitarlo: entro circa 10 secondi la modalità aereo viene annullata e la console torna raggiungibile.
 
-![Esempio di pannello per il controllo da remoto: tempo di oggi, storico e limiti per giorno](docs/panel-example.png)
+![Esempio di pannello per il controllo da remoto: tempo di oggi, storico e limiti per giorno](docs/panel-example-it.png)
 
 *Esempio: il mio pannello web personale, che comanda PlayGuard da remoto attraverso un broker MQTT (flespi). Da sinistra: tempo di oggi, storico, limiti per giorno. Dati dimostrativi. Il pannello non è compreso in questo progetto.*
 
@@ -20,7 +20,7 @@ Da solo non è un controllo parentale: non mette limiti di tempo e non blocca i 
 
 | Installer | Pagina di BT Switch | Overlay BT Switch |
 |---|---|---|
-| ![Installer](docs/installer.png) | ![Pagina di BT Switch](docs/bt-switch-page.png) | ![Overlay](docs/overlay.png) |
+| ![Installer](docs/installer-it.png) | ![Pagina di BT Switch](docs/bt-switch-page-it.png) | ![Overlay](docs/overlay-it.png) |
 
 ## Cosa fa
 

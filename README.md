@@ -14,7 +14,7 @@ Those controls only work while the console is online. A child can turn on airpla
 
 ![Example of a remote control panel: today's time, history and daily limits](docs/panel-example.png)
 
-*Example: my personal web panel (in Italian), which controls PlayGuard remotely through an MQTT broker (flespi). From left: today's time, play history, daily limits. Demo data. The panel is not part of this project.*
+*Example: my personal web panel, which controls PlayGuard remotely through an MQTT broker (flespi). From left: today's time, play history, daily limits. Demo data; the text is translated here, the panel itself is in Italian. It is not part of this project.*
 
 It is not a parental control by itself: it sets no time limits and blocks no games. It only keeps the connection available to the tool that does. It also cannot help if the router is off, the saved Wi-Fi network is deleted, or someone removes the module from the SD card.
 
