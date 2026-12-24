@@ -1,6 +1,6 @@
 # Always Online
 
-[![Downloads](https://img.shields.io/github/downloads/sobraghe/always-online/total?label=downloads)](https://github.com/sobraghe/always-online/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/sobraghe/always-online/total?label=downloads&color=0ab9e6)](https://github.com/sobraghe/always-online/releases/latest)
 
 *[Leggi in italiano](README.it.md)*
 
