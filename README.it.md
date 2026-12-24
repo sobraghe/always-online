@@ -6,7 +6,7 @@ Un piccolo modulo per Nintendo Switch modificate che annulla la modalità aereo,
 
 ## Perché esiste
 
-È pensato per le console con un **controllo parentale da remoto**, dove il genitore imposta o ferma il tempo di gioco dal telefono o dal computer. Io lo uso con PlayGuard e il suo accesso remoto (agente Boréale).
+È pensato per le console con un **controllo parentale da remoto**, dove il genitore imposta o ferma il tempo di gioco dal telefono o dal computer. L'ho sviluppato per affiancare [PlayGuard](https://github.com/boreale-labs/PlayGuard) di [JigSawFr](https://github.com/JigSawFr), con il suo accesso remoto (agente Boréale).
 
 Quei controlli funzionano solo se la console è in rete. Un bambino può attivare la modalità aereo e mettere apposta la console offline, così i comandi del genitore non arrivano più. Always Online serve a evitarlo: entro circa 10 secondi la modalità aereo viene annullata e la console torna raggiungibile.
 
@@ -86,6 +86,14 @@ I file finiscono in `build/`. Quelli della Release sono stati compilati con stru
 ## Avvertenza
 
 Si usa a proprio rischio. Il progetto non è affiliato a Nintendo né agli autori di Atmosphère, Ultrahand o degli altri strumenti citati.
+
+## Grazie a PlayGuard
+
+Questo progetto esiste grazie a **[PlayGuard](https://github.com/boreale-labs/PlayGuard)**, l'app di controllo parentale per Nintendo Switch modificate creata da [JigSawFr](https://github.com/JigSawFr) come parte di [Boréale](https://boreale.dev/). Limiti di tempo, PIN e accesso remoto sono opera sua: Always Online aiuta solo la console a restare raggiungibile. Se ti serve un controllo parentale, parti da lì.
+
+L'accesso remoto usa [boreale-link](https://github.com/boreale-labs/boreale-link), dello stesso autore. Entrambi sono GPLv3.
+
+Always Online è un progetto indipendente: non contiene codice di PlayGuard e non è realizzato né approvato dal suo autore. Segnala qui i problemi di Always Online, non a PlayGuard.
 
 ## Licenza e crediti
 

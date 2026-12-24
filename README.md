@@ -6,7 +6,7 @@ A small background module for modded Nintendo Switch consoles that undoes airpla
 
 ## Why it exists
 
-It is meant for consoles with **remote parental controls**, where a parent sets or stops play time from a phone or computer. I use it with PlayGuard and its remote access (Boréale agent).
+It is meant for consoles with **remote parental controls**, where a parent sets or stops play time from a phone or computer. I built it to go with [PlayGuard](https://github.com/boreale-labs/PlayGuard) by [JigSawFr](https://github.com/JigSawFr), using its remote access (Boréale agent).
 
 Those controls only work while the console is online. A child can turn on airplane mode and take the console offline on purpose, so the parent's commands no longer arrive. Always Online prevents that: within about 10 seconds airplane mode is undone and the console can be reached again.
 
@@ -86,6 +86,14 @@ The files end up in `build/`. The release files were built with a toolchain asse
 ## Disclaimer
 
 Use it at your own risk. This project is not affiliated with Nintendo, nor with the authors of Atmosphère, Ultrahand or the other tools mentioned.
+
+## Thanks to PlayGuard
+
+This project exists because of **[PlayGuard](https://github.com/boreale-labs/PlayGuard)**, the parental controls app for modded Nintendo Switch consoles made by [JigSawFr](https://github.com/JigSawFr) as part of [Boréale](https://boreale.dev/). Time limits, PIN and remote access are its work: Always Online only helps the console stay reachable. If you need parental controls, start there.
+
+Remote access uses [boreale-link](https://github.com/boreale-labs/boreale-link), by the same author. Both are GPLv3.
+
+Always Online is an independent project: it contains no PlayGuard code and is not made or endorsed by its author. Please report Always Online problems here, not to PlayGuard.
 
 ## License and credits
 
