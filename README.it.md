@@ -1,5 +1,7 @@
 # Always Online
 
+[![Download](https://img.shields.io/github/downloads/sobraghe/always-online/total?label=download)](https://github.com/sobraghe/always-online/releases/latest)
+
 *[Read in English](README.md)*
 
 Un piccolo modulo per Nintendo Switch modificate che annulla la modalità aereo, così la console resta raggiungibile. Comprende un overlay facoltativo per Ultrahand, **BT Switch**, che spegne solo il Bluetooth.

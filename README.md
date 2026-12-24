@@ -1,5 +1,7 @@
 # Always Online
 
+[![Downloads](https://img.shields.io/github/downloads/sobraghe/always-online/total?label=downloads)](https://github.com/sobraghe/always-online/releases/latest)
+
 *[Leggi in italiano](README.it.md)*
 
 A small background module for modded Nintendo Switch consoles that undoes airplane mode, so the console stays reachable. It comes with an optional Ultrahand overlay, **BT Switch**, that turns off Bluetooth only.
