@@ -88,7 +88,6 @@ It only writes files to the SD card and changes those wireless settings. The mod
 You need devkitPro (devkitA64, libnx, switch-tools), clang with lld, Python 3 and zip.
 
 ```sh
-cp /path/to/libnx-sources/nx/data/default_font.bin .
 ./build.sh
 ```
 

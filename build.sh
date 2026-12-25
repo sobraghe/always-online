@@ -4,7 +4,7 @@
 # Every NX_* variable can be overridden to use a different toolchain.
 set -e
 cd "$(dirname "$0")"; ROOT=$PWD; OUT=$ROOT/build; TMP=$OUT/tmp; mkdir -p "$TMP"
-VERSION=0.8.1; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
+VERSION=0.9.0; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
 
 : "${DEVKITPRO:=/opt/devkitpro}"
 : "${NX_LIBNX:=$DEVKITPRO/libnx}"
@@ -14,10 +14,8 @@ VERSION=0.8.1; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
 ARCH="-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE"
 : "${NX_CFLAGS:=$ARCH -O2 -ffunction-sections -fdata-sections -D__SWITCH__ -I$NX_LIBNX/include}"
 : "${NX_CXXFLAGS:=$NX_CFLAGS}"
-: "${NX_FONT:=$ROOT/default_font.bin}"      # libnx: nx/data/default_font.bin
 : "${NX_LINK:=nx_link}"                     # called as: $NX_LINK out.elf objects...
-nx_link() { o=$1; shift; "$NX_CXX" -specs="$NX_LIBNX/switch.specs" $ARCH -Wl,--gc-sections "$@" -L"$NX_LIBNX/lib" -lnx -o "$o"; }
-[ -f "$NX_FONT" ] || { echo "Missing $NX_FONT: copy nx/data/default_font.bin from the libnx sources"; exit 1; }
+nx_link() { o=$1; shift; "$NX_CXX" -specs="$NX_LIBNX/switch.specs" $ARCH -Wl,--gc-sections "$@" -L"$NX_LIBNX/lib" -lnx -lm -o "$o"; }
 
 echo "== module"
 F="--target=aarch64-none-elf -march=armv8-a -mtp=tpidrro_el0 -ffreestanding -fPIE -fvisibility=hidden -fno-stack-protector -fno-asynchronous-unwind-tables -O2 -Wall -Wextra -mgeneral-regs-only"
@@ -38,14 +36,14 @@ $NX_LINK "$TMP/bt.elf" "$TMP/b_main.o" "$TMP/b_radio.o"
 
 echo "== installer"
 cd "$TMP"; cp "$OUT/bt-switch.ovl" .
-python3 "$ROOT/installer/lingue.py" "$NX_FONT"          # lingue.h, carattere.h
+python3 "$ROOT/installer/lingue.py"          # lingue.h
 python3 - <<'P'
 d = open('exefs.nsp', 'rb').read()
 open('modulo_dati.h', 'w').write('#pragma once\n#include <stddef.h>\nstatic const size_t modulo_nsp_dim=%d;\nstatic const unsigned char modulo_nsp[]={%s};\n' % (len(d), ','.join(map(str, d))))
 P
-for f in main installa schermo aggiorna; do "$NX_CC" $NX_CFLAGS -I. -I"$ROOT/installer" -c "$ROOT/installer/$f.c" -o "i_$f.o"; done
+for f in main installa grafica aggiorna; do "$NX_CC" $NX_CFLAGS -I. -I"$ROOT/installer" -I"$ROOT/bt-switch/libtesla" -c "$ROOT/installer/$f.c" -o "i_$f.o"; done
 "$NX_CC" -c "$ROOT/installer/overlay_dati.s" -o i_overlay.o
-$NX_LINK installer.elf i_main.o i_installa.o i_schermo.o i_aggiorna.o i_overlay.o
+$NX_LINK installer.elf i_main.o i_installa.o i_grafica.o i_aggiorna.o i_overlay.o
 "$NX_TOOLS/nacptool" --create "Always Online" "$AUTHOR" "$VERSION" installer.nacp
 "$NX_TOOLS/elf2nro" installer.elf "$OUT/Always-Online.nro" --icon="$ROOT/installer/icona.jpg" --nacp=installer.nacp
 

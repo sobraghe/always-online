@@ -1,26 +1,22 @@
-# Genera lingue.h e il carattere: testi in CP437, con ã e õ aggiunte in due posti liberi (cornici).
-import sys
+# Genera lingue.h: testi in sette lingue, in UTF-8.
+import os
 L=['it','en','fr','de','es','pt','nl']
 NOMI=dict(it='Italiano',en='English',fr='Français',de='Deutsch',es='Español',pt='Português',nl='Nederlands')
 T={}
 def t(k,*v):
     assert len(v)==7,(k,len(v)); T[k]=v
-t('TITOLO','ALWAYS ONLINE - installatore 0.8.1','ALWAYS ONLINE - installer 0.8.1','ALWAYS ONLINE - installateur 0.8.1','ALWAYS ONLINE - Installationsprogramm 0.8.1','ALWAYS ONLINE - instalador 0.8.1','ALWAYS ONLINE - instalador 0.8.1','ALWAYS ONLINE - installatieprogramma 0.8.1')
+t('TITOLO','ALWAYS ONLINE - installatore 0.9.0','ALWAYS ONLINE - installer 0.9.0','ALWAYS ONLINE - installateur 0.9.0','ALWAYS ONLINE - Installationsprogramm 0.9.0','ALWAYS ONLINE - instalador 0.9.0','ALWAYS ONLINE - instalador 0.9.0','ALWAYS ONLINE - installatieprogramma 0.9.0')
 t('SD','Modulo sulla SD:','Module on the SD card:','Module sur la carte SD :','Modul auf der SD-Karte:','Módulo en la tarjeta SD:','Módulo no cartão SD:','Module op de SD-kaart:')
 t('INSTALLATO','installato','installed','installé','installiert','instalado','instalado','geïnstalleerd')
 t('ASSENTE','non installato','not installed','non installé','nicht installiert','no instalado','não instalado','niet geïnstalleerd')
 t('INCOMPLETO','incompleto','incomplete','incomplet','unvollständig','incompleto','incompleto','onvolledig')
-t('DIVERSO','da aggiornare: premi A','update available: press A','à mettre à jour : appuyez sur A','Update verfügbar: A drücken','por actualizar: pulsa A','por atualizar: prima A','update beschikbaar: druk op A')
+t('DIVERSO','da aggiornare','update available','à mettre à jour','Update verfügbar','por actualizar','por atualizar','update beschikbaar')
 t('RIMOZIONE','Disinstallazione:','Uninstalling:','Désinstallation :','Deinstallation:','Desinstalación:','Desinstalação:','Verwijderen:')
 t('PROTETTA','protetta dal PIN','protected by the PIN','protégée par le code PIN','durch die PIN geschützt','protegida con el PIN','protegida pelo PIN','beveiligd met de pincode')
 t('LIBERA','libera, senza PIN','open to anyone, no PIN','libre, sans code PIN','frei, ohne PIN','libre, sin PIN','livre, sem PIN','vrij, zonder pincode')
 t('ATTIVO','Attivo adesso:','Running now:','Actif maintenant :','Jetzt aktiv:','Activo ahora:','Ativo agora:','Nu actief:')
-t('SI','sì','yes','oui','ja','sí','sim','ja')
-t('NO','no','no','non','nein','no','não','nee')
 t('VOLTE','Modalità aereo annullata dall\'avvio:','Airplane mode undone since startup:','Mode avion annulé depuis le démarrage :','Flugmodus seit dem Start aufgehoben:','Modo avión anulado desde el inicio:','Modo de voo anulado desde o arranque:','Vliegtuigstand ongedaan gemaakt sinds start:')
-t('PAUSA','In pausa: la modalità aereo resta attiva. Per riprendere premi L.','Paused: airplane mode stays on. Press L to resume.','En pause : le mode avion reste actif. Appuyez sur L pour reprendre.','Pausiert: Der Flugmodus bleibt an. Zum Fortsetzen L drücken.','En pausa: el modo avión sigue activo. Pulsa L para reanudar.','Em pausa: o modo de voo fica ativo. Prima L para retomar.','Gepauzeerd: de vliegtuigstand blijft aan. Druk op L om te hervatten.')
-t('AEREO','Prima di un volo premi L: altrimenti la modalità aereo non resta attiva.','Before a flight, press L: otherwise airplane mode will not stay on.','Avant un vol, appuyez sur L : sinon le mode avion ne reste pas actif.','Vor einem Flug L drücken: Sonst bleibt der Flugmodus nicht an.','Antes de un vuelo pulsa L: si no, el modo avión no seguirá activo.','Antes de um voo prima L: senão, o modo de voo não fica ativo.','Druk voor een vlucht op L: anders blijft de vliegtuigstand niet aan.')
-t('PAUSA_APRI','Metti in pausa (per esempio prima di un volo)','Pause (for example before a flight)','Mettre en pause (par exemple avant un vol)','Pausieren (zum Beispiel vor einem Flug)','Poner en pausa (por ejemplo, antes de un vuelo)','Pôr em pausa (por exemplo, antes de um voo)','Pauzeren (bijvoorbeeld voor een vlucht)')
+t('AEREO','Prima di un volo scegli Pausa: altrimenti la modalità aereo non resta attiva.','Before a flight, choose Pause: otherwise airplane mode will not stay on.','Avant un vol, choisissez Pause : sinon le mode avion ne reste pas actif.','Vor einem Flug Pause wählen: Sonst bleibt der Flugmodus nicht an.','Antes de un vuelo elige Pausa: si no, el modo avión no seguirá activo.','Antes de um voo escolha Pausa: senão, o modo de voo não fica ativo.','Kies voor een vlucht Pauze: anders blijft de vliegtuigstand niet aan.')
 t('RIPRENDI','Riprendi','Resume','Reprendre','Fortsetzen','Reanudar','Retomar','Hervatten')
 t('PAUSA_Q','Mettere in pausa Always Online?','Pause Always Online?','Mettre Always Online en pause ?','Always Online pausieren?','¿Poner Always Online en pausa?','Pôr o Always Online em pausa?','Always Online pauzeren?')
 t('PAUSA_INFO','La modalità aereo non verrà annullata finché non riprendi da qui.','Airplane mode will not be undone until you resume from here.','Le mode avion ne sera plus annulé tant que vous ne reprenez pas ici.','Der Flugmodus wird nicht aufgehoben, bis du hier fortsetzt.','El modo avión no se anulará hasta que reanudes desde aquí.','O modo de voo não será anulado até retomar aqui.','De vliegtuigstand blijft aan tot je hier hervat.')
@@ -49,17 +45,12 @@ t('FATTO2','Serve un riavvio per attivare il modulo.','A restart is needed to st
 t('INSTALLA','Installa','Install','Installer','Installieren','Instalar','Instalar','Installeren')
 t('REINSTALLA','Reinstalla','Reinstall','Réinstaller','Neu installieren','Reinstalar','Reinstalar','Opnieuw installeren')
 t('AGGIORNA','Aggiorna','Update','Mettre à jour','Aktualisieren','Actualizar','Atualizar','Bijwerken')
-t('RIAVVIA_ATT','Riavvia la console per attivare il modulo','Restart the console to start the module','Redémarrer la console pour activer le module','Konsole neu starten, um das Modul zu aktivieren','Reiniciar la consola para activar el módulo','Reiniciar a consola para ativar o módulo','Console herstarten om de module te activeren')
 t('DISINSTALLA','Disinstalla','Uninstall','Désinstaller','Deinstallieren','Desinstalar','Desinstalar','Verwijderen')
-t('LINGUA','Lingua:','Language:','Langue :','Sprache:','Idioma:','Idioma:','Taal:')
 t('IN_CORSO','Installazione in corso...','Installing...','Installation en cours...','Wird installiert...','Instalando...','A instalar...','Bezig met installeren...')
 t('RIAVVIO','Riavvio...','Restarting...','Redémarrage...','Neustart...','Reiniciando...','A reiniciar...','Herstarten...')
 # BT Switch, componente facoltativo
-t('BT_NOME',*['BT Switch:']*7)
 t('BT_ASSENTE','non installato (facoltativo)','not installed (optional)','non installé (facultatif)','nicht installiert (optional)','no instalado (opcional)','não instalado (opcional)','niet geïnstalleerd (optioneel)')
 t('BT_VECCHIO','versione diversa','different version','version différente','andere Version','versión distinta','versão diferente','andere versie')
-t('BT_APRI','BT Switch: spegnere solo il Bluetooth (facoltativo)','BT Switch: turn off Bluetooth only (optional)','BT Switch : couper seulement le Bluetooth (facultatif)','BT Switch: nur Bluetooth ausschalten (optional)','BT Switch: apagar solo el Bluetooth (opcional)','BT Switch: desligar só o Bluetooth (opcional)','BT Switch: alleen bluetooth uitzetten (optioneel)')
-t('BT_TITOLO','BT SWITCH - componente facoltativo','BT SWITCH - optional component','BT SWITCH - composant facultatif','BT SWITCH - optionale Komponente','BT SWITCH - componente opcional','BT SWITCH - componente opcional','BT SWITCH - optioneel onderdeel')
 t('BT_SD','Sulla SD:','On the SD card:','Sur la carte SD :','Auf der SD-Karte:','En la tarjeta SD:','No cartão SD:','Op de SD-kaart:')
 t('BT_1','Overlay per Ultrahand: spegne e riaccende solo il Bluetooth, così non si','Ultrahand overlay that turns only Bluetooth off and on, so unwanted','Overlay Ultrahand : coupe et rallume seulement le Bluetooth, pour éviter','Ultrahand-Overlay: schaltet nur Bluetooth aus und ein, damit sich keine','Overlay para Ultrahand: apaga y enciende solo el Bluetooth, para que no','Overlay para Ultrahand: desliga e liga só o Bluetooth, para que não se','Ultrahand-overlay: zet alleen bluetooth uit en aan, zodat ongewenste')
 t('BT_2','collegano controller indesiderati. Il Wi-Fi resta connesso.','controllers do not connect. Wi-Fi stays connected.','les manettes indésirables. Le Wi-Fi reste connecté.','unerwünschten Controller verbinden. Das WLAN bleibt verbunden.','se conecten mandos no deseados. El Wi-Fi sigue conectado.','liguem comandos indesejados. O Wi-Fi continua ligado.','controllers geen verbinding maken. Wifi blijft verbonden.')
@@ -75,7 +66,6 @@ t('INDIETRO','Indietro','Back','Retour','Zurück','Atrás','Voltar','Terug')
 t('E_BT_SPENTO','riaccendi prima il Bluetooth da BT Switch, poi disinstallalo','turn Bluetooth on in BT Switch first, then uninstall it','rallumez d\'abord le Bluetooth dans BT Switch, puis désinstallez','erst Bluetooth in BT Switch einschalten, dann deinstallieren','enciende antes el Bluetooth en BT Switch y luego desinstálalo','ligue primeiro o Bluetooth no BT Switch e depois desinstale','zet eerst bluetooth aan in BT Switch en verwijder het daarna')
 # aggiornamenti
 t('AGG_APRI','Aggiornamenti','Updates','Mises à jour','Updates','Actualizaciones','Atualizações','Updates')
-t('AGG_TITOLO','AGGIORNAMENTI','UPDATES','MISES À JOUR'.replace('À','A'),'UPDATES','ACTUALIZACIONES','ATUALIZAÇÕES'.replace('Õ','O'),'UPDATES')
 t('AGG_CERCO','Controllo le versioni su GitHub...','Checking the versions on GitHub...','Recherche des versions sur GitHub...','Versionen auf GitHub werden geprüft...','Comprobando las versiones en GitHub...','A verificar as versões no GitHub...','Versies op GitHub controleren...')
 t('AGG_SCARICO','Scarico e verifico...','Downloading and checking...','Téléchargement et vérification...','Wird geladen und geprüft...','Descargando y verificando...','A transferir e verificar...','Downloaden en controleren...')
 t('AGG_QUI','Versione in uso:','This version:','Version utilisée :','Diese Version:','Versión en uso:','Versão em uso:','Deze versie:')
@@ -104,34 +94,53 @@ t('E_RETE','la console non è collegata a Internet','the console is not connecte
 t('E_SERVER','GitHub non risponde (@): riprova più tardi','GitHub is not responding (@): try again later','GitHub ne répond pas (@) : réessayez plus tard','GitHub antwortet nicht (@): später erneut versuchen','GitHub no responde (@): inténtalo más tarde','o GitHub não responde (@): tente mais tarde','GitHub reageert niet (@): probeer het later')
 t('E_ELENCO','elenco delle versioni non valido','the version list is not valid','liste des versions non valide','ungültige Versionsliste','lista de versiones no válida','lista de versões inválida','ongeldige versielijst')
 t('E_FILE','file scaricato non valido: non è cambiato niente','the downloaded file is not valid: nothing was changed','fichier téléchargé non valide : rien n\'a changé','Datei ungültig: Es wurde nichts geändert','archivo descargado no válido: no ha cambiado nada','ficheiro transferido inválido: nada mudou','ongeldig bestand: er is niets gewijzigd')
-X={'ã':0xB0,'õ':0xB1}
-def enc(s):
-    b=bytes(X[c] if c in X else c.encode('cp437')[0] for c in s); return b
-def cs(s):
-    o='';
-    for b in enc(s):
-        o+= chr(b) if 32<=b<127 and b not in(34,92) else '\\%03o'%b
-    return '"%s"'%o
+
+# interfaccia a pulsanti
+t('ST_ATTIVO','Attivo','Active','Actif','Aktiv','Activo','Ativo','Actief')
+t('ST_ATTIVO2','La console resta raggiungibile','The console stays reachable','La console reste joignable','Die Konsole bleibt erreichbar','La consola sigue accesible','A consola continua acessível','De console blijft bereikbaar')
+t('ST_PAUSA','In pausa','Paused','En pause','Pausiert','En pausa','Em pausa','Gepauzeerd')
+t('ST_PAUSA2','La modalità aereo resta attiva','Airplane mode stays on','Le mode avion reste actif','Der Flugmodus bleibt an','El modo avión sigue activo','O modo de voo fica ativo','De vliegtuigstand blijft aan')
+t('ST_FERMO','Non attivo','Not active','Inactif','Nicht aktiv','Inactivo','Inativo','Niet actief')
+t('ST_ASSENTE','Non installato','Not installed','Non installé','Nicht installiert','No instalado','Não instalado','Niet geïnstalleerd')
+t('ST_ASSENTE2','Scegli Installa per iniziare','Choose Install to begin','Choisissez Installer pour commencer','Zum Starten Installieren wählen','Elige Instalar para empezar','Escolha Instalar para começar','Kies Installeren om te beginnen')
+t('S_VOLTE','Modalità aereo annullata','Airplane mode undone','Mode avion annulé','Flugmodus aufgehoben','Modo avión anulado','Modo de voo anulado','Vliegtuigstand uitgezet')
+t('N_PAUSA','Pausa','Pause','Pause','Pause','Pausa','Pausa','Pauze')
+t('N_RIAVVIA','Riavvia','Restart','Redémarrer','Neu starten','Reiniciar','Reiniciar','Herstarten')
+t('D_PAUSA','Per esempio prima di un volo','For example before a flight','Par exemple avant un vol','Zum Beispiel vor einem Flug','Por ejemplo, antes de un vuelo','Por exemplo, antes de um voo','Bijvoorbeeld voor een vlucht')
+t('D_RIPRENDI','Torna ad annullare la modalità aereo','Undo airplane mode again','Annule à nouveau le mode avion','Hebt den Flugmodus wieder auf','Vuelve a anular el modo avión','Volta a anular o modo de voo','Zet de vliegtuigstand weer uit')
+t('D_AGG','Cerca una versione nuova','Look for a new version','Chercher une nouvelle version','Nach einer neuen Version suchen','Busca una versión nueva','Procura uma versão nova','Zoek een nieuwe versie')
+t('D_BT','Spegne solo il Bluetooth','Turns off Bluetooth only','Coupe seulement le Bluetooth','Schaltet nur Bluetooth aus','Apaga solo el Bluetooth','Desliga só o Bluetooth','Zet alleen bluetooth uit')
+t('D_REINST','Ricopia i file sulla SD','Copies the files to the SD again','Recopie les fichiers sur la SD','Kopiert die Dateien neu auf die SD','Vuelve a copiar los archivos en la SD','Copia de novo os ficheiros para a SD','Kopieert de bestanden opnieuw')
+t('D_AGGMOD','Installa il modulo nuovo','Installs the new module','Installe le nouveau module','Installiert das neue Modul','Instala el módulo nuevo','Instala o módulo novo','Installeert de nieuwe module')
+t('D_INST','Copia il modulo sulla SD','Copies the module to the SD','Copie le module sur la SD','Kopiert das Modul auf die SD','Copia el módulo en la SD','Copia o módulo para a SD','Kopieert de module naar de SD')
+t('D_RIAVVIA','Serve per attivare il modulo','Needed to start the module','Nécessaire pour activer le module','Nötig, um das Modul zu aktivieren','Necesario para activar el módulo','Necessário para ativar o módulo','Nodig om de module te activeren')
+t('D_TOGLI','Toglie il modulo dalla SD','Removes the module from the SD','Retire le module de la SD','Entfernt das Modul von der SD','Quita el módulo de la SD','Remove o módulo da SD','Haalt de module van de SD')
+t('D_ESCI','Torna al menu','Back to the menu','Retour au menu','Zurück zum Menü','Volver al menú','Voltar ao menu','Terug naar het menu')
+t('GUIDA','Tocca un pulsante, oppure scegli con le frecce e premi A','Tap a button, or choose with the arrows and press A','Touchez un bouton, ou choisissez avec les flèches et appuyez sur A','Taste antippen oder mit den Pfeilen wählen und A drücken','Toca un botón, o elige con las flechas y pulsa A','Toque num botão, ou escolha com as setas e prima A','Tik op een knop, of kies met de pijlen en druk op A')
+t('ASPETTO','Aspetto','Appearance','Apparence','Aussehen','Aspecto','Aspeto','Weergave')
+t('S_TEMA','Tema','Theme','Thème','Design','Tema','Tema','Thema')
+t('S_COLORE','Colore','Color','Couleur','Farbe','Color','Cor','Kleur')
+t('TEMA_AUTO','Come la console','Same as console','Comme la console','Wie die Konsole','Como la consola','Como a consola','Zoals de console')
+t('TEMA_CHIARO','Chiaro','Light','Clair','Hell','Claro','Claro','Licht')
+t('TEMA_SCURO','Scuro','Dark','Sombre','Dunkel','Oscuro','Escuro','Donker')
+t('D_AUTO','"Come la console" usa il tema chiaro o scuro scelto nelle impostazioni della console.','"Same as console" uses the light or dark theme chosen in the console settings.','"Comme la console" utilise le thème clair ou sombre choisi dans les paramètres de la console.','"Wie die Konsole" nutzt das helle oder dunkle Design aus den Konsoleneinstellungen.','"Como la consola" usa el tema claro u oscuro elegido en la configuración de la consola.','"Como a consola" usa o tema claro ou escuro escolhido nas definições da consola.','"Zoals de console" gebruikt het lichte of donkere thema uit de console-instellingen.')
+# etichette senza i due punti finali
+for k in ('SD','RIMOZIONE','BT_SD','AGG_QUI','AGG_STABILE','AGG_BETA','AGG_SCEGLI'): t('S_'+k,*[x.rstrip(':').rstrip() for x in T.pop(k)])
+T.pop('ATTIVO');T.pop('VOLTE')
+
+def cs(s): return '"%s"'%''.join(chr(b) if 32<=b<127 and b not in (34,92) else '\\%03o'%b for b in s.encode('utf-8'))
 for k,v in T.items():
-    for l,s in zip(L,v):
-        extra=60 if k in() else (24 if '@' in s else 0)
-        lim=74
-        assert len(s)<=lim and not('@' in s and not k.startswith('E_')),(k,l,len(s))
-        assert ('@' in s)==('@' in v[0]),(k,l)
+    for l,s in zip(L,v): assert ('@' in s)==('@' in v[0]) and not('@' in s and not k.startswith('E_')),(k,l)
+import re
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'main.c'),encoding='utf-8').read(); usate=set(re.findall(r'\bT\((\w+)\)',src))|set(re.findall(r'\bT_(\w+)',src))
+assert usate-{'##k','k'}<=set(T),usate-set(T)
+if set(T)-usate-{'TITOLO'}: print('testi non usati:',sorted(set(T)-usate-{'TITOLO'}))
 with open('lingue.h','w') as f:
     f.write('// Generato da lingue.py: non modificare a mano\n#pragma once\nenum { '+', '.join('L_'+l.upper() for l in L)+', N_LINGUE };\n')
-    import re; f.write('#define VERSIONE "%s"\n'%re.search(r'\d+\.\d+\.\d+',T['TITOLO'][0])[0])
+    f.write('#define VERSIONE "%s"\n'%re.search(r'\d+\.\d+\.\d+',T['TITOLO'][0])[0])
     f.write('enum { '+', '.join('T_'+k for k in T)+', N_TESTI };\n')
     f.write('static const char* const k_codici[N_LINGUE] = { '+', '.join('"%s"'%l for l in L)+' };\nstatic const char* const k_nomi[N_LINGUE] = { '+', '.join(cs(NOMI[l]) for l in L)+' };\n')
     f.write('static const char* const k_testi[N_LINGUE][N_TESTI] = {\n')
     for i,l in enumerate(L): f.write('  { '+',\n    '.join(cs(v[i]) for v in T.values())+' },\n')
     f.write('};\n')
-d=bytearray(open(sys.argv[1],'rb').read()); g=lambda c:bytes(d[c*32:c*32+32])
-tl=[a if not b else 0 for a,b in zip(g(0xA4),g(0x6E))]   # tilde di ñ senza la n
-for base,slot in((0x61,0xB0),(0x6F,0xB1)):
-    q=bytearray(g(base))
-    for i in range(32):
-        if i<10: q[i]|=g(0xA4)[i]
-    d[slot*32:slot*32+32]=q
-with open('carattere.h','w') as f: f.write('// Generato da lingue.py\n#pragma once\n_Alignas(16) static const unsigned char k_carattere[]={'+','.join(map(str,d))+'};\n')
 print(len(T),'testi x',len(L))

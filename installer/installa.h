@@ -39,6 +39,8 @@ bool bt_installa(Errore* e);
 bool bt_rimuovi(Errore* e);
 #define FILE_LINGUA DIR_CONF "/language.txt"
 bool lingua_salva(const char* codice);
+#define FILE_TEMA DIR_CONF "/theme.txt"
+bool tema_salva(const char* tema);
 bool beta_scelta(void);                 // chi vuole provare le versioni beta lo sceglie
 bool beta_imposta(bool si);
 bool nro_sostituisci(const char* percorso, const void* dati, size_t n);

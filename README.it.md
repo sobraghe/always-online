@@ -88,7 +88,6 @@ Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Il modul
 Servono devkitPro (devkitA64, libnx, switch-tools), clang con lld, Python 3 e zip.
 
 ```sh
-cp /percorso/dei/sorgenti/libnx/nx/data/default_font.bin .
 ./build.sh
 ```
 

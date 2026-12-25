@@ -125,6 +125,8 @@ bool lingua_salva(const char* c) {
     return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(FILE_LINGUA, c, strlen(c));
 }
 
+bool tema_salva(const char* c) { return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(FILE_TEMA, c, strlen(c)); }
+
 bool beta_scelta(void) { return esiste(DIR_CONF "/beta.txt"); }
 bool beta_imposta(bool si) {
     if (!si) return cancella(DIR_CONF "/beta.txt");
