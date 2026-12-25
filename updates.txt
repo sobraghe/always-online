@@ -1,2 +1,3 @@
 # Read by the installer: channel, version, size and SHA-256 of Always-Online.nro in that release.
 stable 0.8.1 764859 ed1adf6a8207ba9b8b2044f1b722eecb2058b210b0f8728366095eaa2877cd4c
+beta 0.9.0 777147 2267480659e3b48af391a8e9339757d3f140efd595aa0a3483e16b755036b42b
