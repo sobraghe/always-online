@@ -18,9 +18,13 @@ Quei controlli funzionano solo se la console è in rete. Un bambino può attivar
 
 Da solo non è un controllo parentale: non mette limiti di tempo e non blocca i giochi. Mantiene solo il collegamento per lo strumento che lo fa. Non può fare nulla se il router è spento, se la rete Wi-Fi salvata viene cancellata o se qualcuno toglie il modulo dalla SD.
 
-| Installer | Pagina di BT Switch | Overlay BT Switch |
+| Installer, tema scuro | Installer, tema chiaro |
+|---|---|
+| ![Installer con il tema scuro](docs/installer-it.png) | ![Installer con il tema chiaro](docs/installer-light-it.png) |
+
+| Aspetto | Pagina di BT Switch | Overlay BT Switch |
 |---|---|---|
-| ![Installer](docs/installer-it.png) | ![Pagina di BT Switch](docs/bt-switch-page-it.png) | ![Overlay](docs/overlay-it.png) |
+| ![Scelta di tema e colore](docs/appearance-it.png) | ![Pagina di BT Switch](docs/bt-switch-page-it.png) | ![Overlay](docs/overlay-it.png) |
 
 ## Cosa fa
 
@@ -44,22 +48,25 @@ Le due parti sono indipendenti: puoi installarne una sola o tutte e due.
 ## Installazione
 
 1. Scarica `Always-Online.nro` dalla pagina **Releases** e copialo nella cartella `switch` della SD.
-2. Aprilo e premi **A**, poi riavvia la console.
-3. Facoltativo: premi **R** per BT Switch, poi **A** per installarlo. Non serve riavviare.
+2. Aprilo e scegli **Installa**, poi riavvia la console.
+3. Facoltativo: scegli **BT Switch**, poi **Installa**. Non serve riavviare.
 
 Preferisci farlo a mano? Estrai `Always-Online-manual.zip` nella radice della SD e riavvia. Per l'overlay, copia `bt-switch.ovl` in `switch/.overlays`.
 
-L'installer è in italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Con **-** cambi lingua.
+L'installer è in italiano, inglese, francese, tedesco, spagnolo, portoghese e olandese. Per cambiarla tocca il pulsante della lingua o premi **-**.
 
 ## Uso
+
+Tocca i pulsanti sullo schermo, oppure spostati con le frecce e premi **A**. La lettera nell'angolo di un pulsante è la sua scorciatoia.
 
 | Voglio | Come |
 |---|---|
 | Spegnere solo il Bluetooth | Ultrahand > BT Switch > **A** su "Bluetooth" |
-| Mettere in pausa Always Online, **per esempio in aereo** | Apri l'installer e premi **L**, poi inserisci il PIN del controllo parentale. Premi di nuovo **L** per riprendere |
+| Mettere in pausa Always Online, **per esempio in aereo** | Apri l'installer, scegli **Pausa** (L), poi inserisci il PIN del controllo parentale. Per riprendere scegli **Riprendi** (L) |
 | Vedere cosa sta facendo | Leggi `config/always-online/status.txt` |
-| Cercare aggiornamenti | Apri l'installer e premi **ZR**. Lì con **Y** ricevi anche le versioni beta |
-| Disinstallare | Apri l'installer e premi **X**, poi riavvia |
+| Cercare aggiornamenti | Apri l'installer e scegli **Aggiornamenti** (ZR). Lì attiva **Ricevi anche le beta** (Y) se vuoi provarle |
+| Cambiare tema o colore | Apri l'installer e scegli **Aspetto** (ZL). All'inizio segue il tema della console |
+| Disinstallare | Apri l'installer e scegli **Disinstalla** (X), poi riavvia |
 
 > **In aereo:** metti in pausa o disinstalla Always Online prima del volo. Altrimenti la modalità aereo non resta attiva.
 

@@ -18,9 +18,13 @@ Those controls only work while the console is online. A child can turn on airpla
 
 It is not a parental control by itself: it sets no time limits and blocks no games. It only keeps the connection available to the tool that does. It also cannot help if the router is off, the saved Wi-Fi network is deleted, or someone removes the module from the SD card.
 
-| Installer | BT Switch page | BT Switch overlay |
+| Installer, dark theme | Installer, light theme |
+|---|---|
+| ![Installer in the dark theme](docs/installer.png) | ![Installer in the light theme](docs/installer-light.png) |
+
+| Appearance | BT Switch page | BT Switch overlay |
 |---|---|---|
-| ![Installer](docs/installer.png) | ![BT Switch page](docs/bt-switch-page.png) | ![Overlay](docs/overlay.png) |
+| ![Theme and color choices](docs/appearance.png) | ![BT Switch page](docs/bt-switch-page.png) | ![Overlay](docs/overlay.png) |
 
 ## What it does
 
@@ -44,22 +48,25 @@ The two parts are independent: install either one, or both.
 ## Install
 
 1. Download `Always-Online.nro` from the **Releases** page and copy it to the `switch` folder of the SD card.
-2. Open it and press **A**, then restart the console.
-3. Optional: press **R** for BT Switch, then **A** to install it. No restart needed.
+2. Open it and choose **Install**, then restart the console.
+3. Optional: choose **BT Switch**, then **Install**. No restart needed.
 
 Prefer to do it by hand? Extract `Always-Online-manual.zip` to the root of the SD card and restart. For the overlay, copy `bt-switch.ovl` to `switch/.overlays`.
 
-The installer speaks English, Italian, French, German, Spanish, Portuguese and Dutch. Press **-** to change language.
+The installer speaks English, Italian, French, German, Spanish, Portuguese and Dutch. Tap the language button, or press **-**, to change it.
 
 ## Use
+
+Tap the buttons on the touch screen, or move with the arrows and press **A**. The letter in the corner of a button is its shortcut.
 
 | I want to | How |
 |---|---|
 | Turn off Bluetooth only | Ultrahand > BT Switch > **A** on "Bluetooth" |
-| Pause Always Online, **for example on a flight** | Open the installer and press **L**, then enter the parental controls PIN. Press **L** again to resume |
+| Pause Always Online, **for example on a flight** | Open the installer, choose **Pause** (L), then enter the parental controls PIN. To resume, choose **Resume** (L) |
 | See what it is doing | Read `config/always-online/status.txt` |
-| Check for updates | Open the installer and press **ZR**. Press **Y** there to also receive betas |
-| Uninstall | Open the installer and press **X**, then restart |
+| Check for updates | Open the installer and choose **Updates** (ZR). Turn on **Include betas** (Y) there to also receive betas |
+| Change theme or color | Open the installer and choose **Appearance** (ZL). By default it follows the console theme |
+| Uninstall | Open the installer and choose **Uninstall** (X), then restart |
 
 > **On a plane:** pause or uninstall Always Online before the flight. Otherwise airplane mode will not stay on.
 
