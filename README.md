@@ -56,15 +56,20 @@ The installer speaks English, Italian, French, German, Spanish, Portuguese and D
 | I want to | How |
 |---|---|
 | Turn off Bluetooth only | Ultrahand > BT Switch > **A** on "Bluetooth" |
-| Pause Always Online, **for example on a flight** | Create an empty file `config/always-online/pause.txt` on the SD card. Delete it to resume |
+| Pause Always Online, **for example on a flight** | Open the installer and press **L**, then enter the parental controls PIN. Press **L** again to resume |
 | See what it is doing | Read `config/always-online/status.txt` |
+| Check for updates | Open the installer and press **ZR**. Press **Y** there to also receive betas |
 | Uninstall | Open the installer and press **X**, then restart |
 
 > **On a plane:** pause or uninstall Always Online before the flight. Otherwise airplane mode will not stay on.
 
 ### PIN protection
 
-If the console has a parental controls PIN, the installer asks whether that PIN should be required to uninstall Always Online. It is your choice, and it only covers the installer: anyone who can reach the files on the SD card can still remove the module. BT Switch never asks for a PIN.
+If the console has a parental controls PIN, the installer asks whether that PIN should be required to uninstall Always Online. It is your choice.
+
+Pausing always requires the PIN, so a child cannot do it alone. If the console has no PIN, anyone can pause it. Resuming does not need it.
+
+The PIN only covers the installer: anyone who can reach the files on the SD card can still remove the module, or pause it by creating the empty file `config/always-online/pause.txt`. BT Switch never asks for a PIN.
 
 ## If the console does not start
 
@@ -76,7 +81,7 @@ The module has a 16 KB stack, uses no heap and sleeps between checks. It asks `n
 
 When BT Switch turns Bluetooth off it leaves a marker file, `config/bt-switch/bluetooth_off.txt`. While it exists, Always Online restores Wi-Fi but not Bluetooth.
 
-It only writes files to the SD card and changes those wireless settings. It does not connect to any server and collects no data.
+It only writes files to the SD card and changes those wireless settings. The module does not connect to any server. The installer connects to GitHub only when you open the Updates page: it reads `updates.txt` from this repository and, if you choose to update, downloads the new file and checks its size and SHA-256 before replacing itself. Nothing collects data.
 
 ## Build
 

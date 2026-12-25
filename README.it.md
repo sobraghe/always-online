@@ -56,15 +56,20 @@ L'installer è in italiano, inglese, francese, tedesco, spagnolo, portoghese e o
 | Voglio | Come |
 |---|---|
 | Spegnere solo il Bluetooth | Ultrahand > BT Switch > **A** su "Bluetooth" |
-| Mettere in pausa Always Online, **per esempio in aereo** | Crea un file vuoto `config/always-online/pause.txt` sulla SD. Cancellalo per riprendere |
+| Mettere in pausa Always Online, **per esempio in aereo** | Apri l'installer e premi **L**, poi inserisci il PIN del controllo parentale. Premi di nuovo **L** per riprendere |
 | Vedere cosa sta facendo | Leggi `config/always-online/status.txt` |
+| Cercare aggiornamenti | Apri l'installer e premi **ZR**. Lì con **Y** ricevi anche le versioni beta |
 | Disinstallare | Apri l'installer e premi **X**, poi riavvia |
 
 > **In aereo:** metti in pausa o disinstalla Always Online prima del volo. Altrimenti la modalità aereo non resta attiva.
 
 ### Protezione con PIN
 
-Se la console ha un PIN del controllo parentale, l'installer chiede se richiederlo per disinstallare Always Online. La scelta è tua e vale solo per l'installer: chi può accedere ai file della SD può comunque togliere il modulo. BT Switch non chiede mai il PIN.
+Se la console ha un PIN del controllo parentale, l'installer chiede se richiederlo per disinstallare Always Online. La scelta è tua.
+
+Per mettere in pausa il PIN è sempre richiesto, così un bambino non può farlo da solo. Se la console non ha un PIN, può farlo chiunque. Per riprendere non serve.
+
+Il PIN vale solo per l'installer: chi può accedere ai file della SD può comunque togliere il modulo o metterlo in pausa, creando il file vuoto `config/always-online/pause.txt`. BT Switch non chiede mai il PIN.
 
 ## Se la console non si avvia
 
@@ -76,7 +81,7 @@ Il modulo ha uno stack di 16 KB, non usa memoria dinamica e dorme fra un control
 
 Quando BT Switch spegne il Bluetooth lascia un file, `config/bt-switch/bluetooth_off.txt`. Finché esiste, Always Online ripristina il Wi-Fi ma non il Bluetooth.
 
-Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Non si collega a nessun server e non raccoglie dati.
+Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Il modulo non si collega a nessun server. L'installer si collega a GitHub solo quando apri la pagina Aggiornamenti: legge `updates.txt` da questo repository e, se scegli di aggiornare, scarica il file nuovo e ne controlla dimensione e SHA-256 prima di sostituirsi. Niente raccoglie dati.
 
 ## Compilazione
 
