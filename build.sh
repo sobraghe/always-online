@@ -4,7 +4,7 @@
 # Every NX_* variable can be overridden to use a different toolchain.
 set -e
 cd "$(dirname "$0")"; ROOT=$PWD; OUT=$ROOT/build; TMP=$OUT/tmp; mkdir -p "$TMP"
-VERSION=0.8.0; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
+VERSION=0.8.1; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
 
 : "${DEVKITPRO:=/opt/devkitpro}"
 : "${NX_LIBNX:=$DEVKITPRO/libnx}"

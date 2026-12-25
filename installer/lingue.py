@@ -5,7 +5,7 @@ NOMI=dict(it='Italiano',en='English',fr='Français',de='Deutsch',es='Español',p
 T={}
 def t(k,*v):
     assert len(v)==7,(k,len(v)); T[k]=v
-t('TITOLO','ALWAYS ONLINE - installatore 0.8.0','ALWAYS ONLINE - installer 0.8.0','ALWAYS ONLINE - installateur 0.8.0','ALWAYS ONLINE - Installationsprogramm 0.8.0','ALWAYS ONLINE - instalador 0.8.0','ALWAYS ONLINE - instalador 0.8.0','ALWAYS ONLINE - installatieprogramma 0.8.0')
+t('TITOLO','ALWAYS ONLINE - installatore 0.8.1','ALWAYS ONLINE - installer 0.8.1','ALWAYS ONLINE - installateur 0.8.1','ALWAYS ONLINE - Installationsprogramm 0.8.1','ALWAYS ONLINE - instalador 0.8.1','ALWAYS ONLINE - instalador 0.8.1','ALWAYS ONLINE - installatieprogramma 0.8.1')
 t('SD','Modulo sulla SD:','Module on the SD card:','Module sur la carte SD :','Modul auf der SD-Karte:','Módulo en la tarjeta SD:','Módulo no cartão SD:','Module op de SD-kaart:')
 t('INSTALLATO','installato','installed','installé','installiert','instalado','instalado','geïnstalleerd')
 t('ASSENTE','non installato','not installed','non installé','nicht installiert','no instalado','não instalado','niet geïnstalleerd')
