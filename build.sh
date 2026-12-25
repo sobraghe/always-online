@@ -4,7 +4,7 @@
 # Every NX_* variable can be overridden to use a different toolchain.
 set -e
 cd "$(dirname "$0")"; ROOT=$PWD; OUT=$ROOT/build; TMP=$OUT/tmp; mkdir -p "$TMP"
-VERSION=0.7.0; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
+VERSION=0.8.0; BT_VERSION=1.0.0; AUTHOR=sobraghe; ID=4200000000A1F0FF
 
 : "${DEVKITPRO:=/opt/devkitpro}"
 : "${NX_LIBNX:=$DEVKITPRO/libnx}"
@@ -43,9 +43,9 @@ python3 - <<'P'
 d = open('exefs.nsp', 'rb').read()
 open('modulo_dati.h', 'w').write('#pragma once\n#include <stddef.h>\nstatic const size_t modulo_nsp_dim=%d;\nstatic const unsigned char modulo_nsp[]={%s};\n' % (len(d), ','.join(map(str, d))))
 P
-for f in main installa schermo; do "$NX_CC" $NX_CFLAGS -I. -I"$ROOT/installer" -c "$ROOT/installer/$f.c" -o "i_$f.o"; done
+for f in main installa schermo aggiorna; do "$NX_CC" $NX_CFLAGS -I. -I"$ROOT/installer" -c "$ROOT/installer/$f.c" -o "i_$f.o"; done
 "$NX_CC" -c "$ROOT/installer/overlay_dati.s" -o i_overlay.o
-$NX_LINK installer.elf i_main.o i_installa.o i_schermo.o i_overlay.o
+$NX_LINK installer.elf i_main.o i_installa.o i_schermo.o i_aggiorna.o i_overlay.o
 "$NX_TOOLS/nacptool" --create "Always Online" "$AUTHOR" "$VERSION" installer.nacp
 "$NX_TOOLS/elf2nro" installer.elf "$OUT/Always-Online.nro" --icon="$ROOT/installer/icona.jpg" --nacp=installer.nacp
 

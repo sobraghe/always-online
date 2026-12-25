@@ -91,6 +91,17 @@ bool modulo_disinstalla(Errore* e) {
     return true;
 }
 
+bool modulo_in_pausa(void) { return esiste(FILE_PAUSA) || esiste(VECCHIA_CONF "/pausa.txt"); }
+bool modulo_pausa(bool attiva, Errore* e) {
+    if (attiva) {
+        if (cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(FILE_PAUSA, "", 0)) return true;
+        *e = (Errore){ ERR_SCRIVI, "pause.txt" }; return false;
+    }
+    const char* f[] = { FILE_PAUSA, VECCHIA_CONF "/pausa.txt" };
+    for (size_t i = 0; i < 2; i++) if (!cancella(f[i])) { *e = (Errore){ ERR_CANCELLA, f[i] }; return false; }
+    return true;
+}
+
 extern const unsigned char bt_ovl[], bt_ovl_fine[];
 #define BT_DIM ((size_t)(bt_ovl_fine - bt_ovl))
 StatoModulo bt_stato(void) { return !esiste(FILE_BT) ? MODULO_ASSENTE : uguale(FILE_BT, bt_ovl, BT_DIM) ? MODULO_OK : MODULO_DIVERSO; }
@@ -113,6 +124,13 @@ bool bt_rimuovi(Errore* e) {
 bool lingua_salva(const char* c) {
     return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(FILE_LINGUA, c, strlen(c));
 }
+
+bool beta_scelta(void) { return esiste(DIR_CONF "/beta.txt"); }
+bool beta_imposta(bool si) {
+    if (!si) return cancella(DIR_CONF "/beta.txt");
+    return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(DIR_CONF "/beta.txt", "", 0);
+}
+bool nro_sostituisci(const char* p, const void* dati, size_t n) { return strlen(p) < 190 && scrivi_sicuro(p, dati, n); }
 
 bool leggi_riga(const char* p, const char* inizio, char* out, size_t n) {
     char b[256], r[256]; per(b, sizeof b, p); FILE* f = fopen(b, "r"); if (!f) return false;

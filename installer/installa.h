@@ -25,6 +25,9 @@ bool modulo_protetto(void);
 // Scelta di chi installa: chiedere il PIN del controllo parentale per disinstallare.
 bool modulo_proteggi(Errore* e);
 bool modulo_disinstalla(Errore* e);
+// Pausa: finche' il file esiste il modulo non annulla la modalita' aereo. Il PIN lo chiede main.c.
+bool modulo_in_pausa(void);
+bool modulo_pausa(bool attiva, Errore* e);
 // BT Switch: overlay facoltativo per Ultrahand, indipendente dal modulo.
 #define DIR_OVERLAY "/switch/.overlays"
 #define FILE_BT DIR_OVERLAY "/bt-switch.ovl"
@@ -36,4 +39,7 @@ bool bt_installa(Errore* e);
 bool bt_rimuovi(Errore* e);
 #define FILE_LINGUA DIR_CONF "/language.txt"
 bool lingua_salva(const char* codice);
+bool beta_scelta(void);                 // chi vuole provare le versioni beta lo sceglie
+bool beta_imposta(bool si);
+bool nro_sostituisci(const char* percorso, const void* dati, size_t n);
 bool leggi_riga(const char* percorso, const char* inizio, char* out, size_t n);
