@@ -18,6 +18,14 @@ Quei controlli funzionano solo se la console è in rete. Un bambino può attivar
 
 Da solo non è un controllo parentale: non mette limiti di tempo e non blocca i giochi. Mantiene solo il collegamento per lo strumento che lo fa. Non può fare nulla se il router è spento, se la rete Wi-Fi salvata viene cancellata o se qualcuno toglie il modulo dalla SD.
 
+Per la rete salvata aiuta il controllo parentale di Nintendo: quando è attivo, [per modificare o cancellare le impostazioni Internet serve sempre il PIN](https://www.nintendo.com/my/support/switch/parentalcontrols/app/index.html). Per aggiungere una rete nuova invece no.
+
+### Perché c'è BT Switch
+
+Il più delle volte la modalità aereo è la scappatoia di un bambino dal controllo parentale. Può però succedere anche senza volerlo: un fratellino accende un altro controller e si intromette nella partita. La modalità aereo scollega quel controller, ma spegne anche il Wi-Fi, e con lui il controllo da remoto.
+
+BT Switch spegne solo il Bluetooth: chi gioca non viene disturbato e la console resta raggiungibile.
+
 | Installer, tema scuro | Installer, tema chiaro |
 |---|---|
 | ![Installer con il tema scuro](docs/installer-it.png) | ![Installer con il tema chiaro](docs/installer-light-it.png) |

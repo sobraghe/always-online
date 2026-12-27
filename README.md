@@ -18,6 +18,14 @@ Those controls only work while the console is online. A child can turn on airpla
 
 It is not a parental control by itself: it sets no time limits and blocks no games. It only keeps the connection available to the tool that does. It also cannot help if the router is off, the saved Wi-Fi network is deleted, or someone removes the module from the SD card.
 
+Nintendo's own parental controls help with the saved network: while they are on, [changing or deleting Internet settings always requires the PIN](https://www.nintendo.com/my/support/switch/parentalcontrols/app/index.html). Adding a new network does not.
+
+### Why BT Switch is included
+
+Most of the time, airplane mode is a child's way around the parental controls. But it can also happen with no such intent: a younger sibling turns on another controller and interferes with the game. Airplane mode disconnects that controller, but it also turns off Wi-Fi, and remote control with it.
+
+BT Switch turns off Bluetooth only, so the player is not disturbed and the console stays reachable.
+
 | Installer, dark theme | Installer, light theme |
 |---|---|
 | ![Installer in the dark theme](docs/installer.png) | ![Installer in the light theme](docs/installer-light.png) |
