@@ -72,7 +72,7 @@ Tocca i pulsanti sullo schermo, oppure spostati con le frecce e premi **A**. La 
 | Spegnere solo il Bluetooth | Ultrahand > BT Switch > **A** su "Bluetooth" |
 | Mettere in pausa Always Online, **per esempio in aereo** | Apri l'installer, scegli **Pausa** (L), poi inserisci il PIN del controllo parentale. Per riprendere scegli **Riprendi** (L) |
 | Vedere cosa sta facendo | Leggi `config/always-online/status.txt` |
-| Cercare aggiornamenti | Apri l'installer e scegli **Aggiornamenti** (ZR). Lì attiva **Ricevi anche le beta** (Y) se vuoi provarle |
+| Cercare aggiornamenti | Apri l'installer e scegli **Aggiornamenti** (ZR). Lì attiva **Ricevi anche le beta** (Y) se vuoi provarle. Dalla 0.10.0 l'installer ti avvisa anche all'apertura se c'è una versione nuova, e scegli tu: subito o più tardi |
 | Cambiare tema o colore | Apri l'installer e scegli **Aspetto** (ZL). All'inizio segue il tema della console |
 | Disinstallare | Apri l'installer e scegli **Disinstalla** (X), poi riavvia |
 
@@ -96,7 +96,7 @@ Il modulo ha uno stack di 16 KB, non usa memoria dinamica e dorme fra un control
 
 Quando BT Switch spegne il Bluetooth lascia un file, `config/bt-switch/bluetooth_off.txt`. Finché esiste, Always Online ripristina il Wi-Fi ma non il Bluetooth. Se il Bluetooth risulta di nuovo acceso, il modulo cancella quel file.
 
-Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Il modulo non si collega a nessun server. L'installer si collega a GitHub solo quando apri la pagina Aggiornamenti: legge `updates.txt` da questo repository e, se scegli di aggiornare, scarica il file nuovo e ne controlla dimensione e SHA-256 prima di sostituirsi. Niente raccoglie dati.
+Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Il modulo non si collega a nessun server. L'installer si collega a GitHub solo per cercare versioni nuove, nella pagina Aggiornamenti e, dalla 0.10.0, anche all'apertura: legge `updates.txt` da questo repository e, se scegli di aggiornare, scarica il file nuovo e ne controlla dimensione e SHA-256 prima di sostituirsi. Niente raccoglie dati.
 
 ## Compilazione
 

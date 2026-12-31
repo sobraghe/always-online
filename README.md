@@ -72,7 +72,7 @@ Tap the buttons on the touch screen, or move with the arrows and press **A**. Th
 | Turn off Bluetooth only | Ultrahand > BT Switch > **A** on "Bluetooth" |
 | Pause Always Online, **for example on a flight** | Open the installer, choose **Pause** (L), then enter the parental controls PIN. To resume, choose **Resume** (L) |
 | See what it is doing | Read `config/always-online/status.txt` |
-| Check for updates | Open the installer and choose **Updates** (ZR). Turn on **Include betas** (Y) there to also receive betas |
+| Check for updates | Open the installer and choose **Updates** (ZR). Turn on **Include betas** (Y) there to also receive betas. From 0.10.0 the installer also tells you at opening if there is a new version, and you choose: now or later |
 | Change theme or color | Open the installer and choose **Appearance** (ZL). By default it follows the console theme |
 | Uninstall | Open the installer and choose **Uninstall** (X), then restart |
 
@@ -96,7 +96,7 @@ The module has a 16 KB stack, uses no heap and sleeps between checks. It asks `n
 
 When BT Switch turns Bluetooth off it leaves a marker file, `config/bt-switch/bluetooth_off.txt`. While it exists, Always Online restores Wi-Fi but not Bluetooth. If Bluetooth turns out to be on again, the module deletes the marker.
 
-It only writes files to the SD card and changes those wireless settings. Of the console's storage, the module only asks for access to the SD card. The module does not connect to any server. The installer connects to GitHub only when you open the Updates page: it reads `updates.txt` from this repository and, if you choose to update, downloads the new file and checks its size and SHA-256 before replacing itself. Nothing collects data.
+It only writes files to the SD card and changes those wireless settings. Of the console's storage, the module only asks for access to the SD card. The module does not connect to any server. The installer connects to GitHub only to look for new versions, on the Updates page and, from 0.10.0, also when it opens: it reads `updates.txt` from this repository and, if you choose to update, downloads the new file and checks its size and SHA-256 before replacing itself. Nothing collects data.
 
 ## Build
 
