@@ -1,4 +1,3 @@
 # Read by the installer: channel, version, size and SHA-256 of Always-Online.nro in that release.
 # stable: X.Y.Z. preview: betas, X.Y.Z-beta.N. beta: only for versions up to 0.9.0, which read plain X.Y.Z numbers.
-stable 0.9.0 777147 2267480659e3b48af391a8e9339757d3f140efd595aa0a3483e16b755036b42b
-beta 0.9.1 777147 2ac984b6f52c75b727bd8f9b7c4b2438da0fab363c6d64b8b86e0f6a3bbe2aa8
+stable 0.9.1 777147 2ac984b6f52c75b727bd8f9b7c4b2438da0fab363c6d64b8b86e0f6a3bbe2aa8
