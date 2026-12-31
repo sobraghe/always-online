@@ -4,7 +4,7 @@
 #include <switch/types.h>
 #include <switch/sf/cmif.h>
 
-#define VERSIONE "0.6"
+#define VERSIONE "0.7"
 #define SEC 1000000000ll
 #define PERCORSO_PAUSA "/config/always-online/pause.txt"
 #define PERCORSO_STATO "/config/always-online/status.txt"
@@ -204,7 +204,7 @@ void principale(void) {
     memcpy(g_stato, PERCORSO_STATO, sizeof(PERCORSO_STATO));
     memcpy(g_btoff, PERCORSO_BT, sizeof(PERCORSO_BT));
     Stato s = { .imp_wifi = 2, .imp_bt = 2, .imp_nfc = 2, .radio_bt = 2 }, prima = s;
-    bool primo = true, era_aereo = false;
+    bool primo = true, era_aereo = false; int bt_acceso = 0;
     for (;;) {
         apri_sd();
         s.pausa = file_esiste(g_pausa); s.bt_off = file_esiste(g_btoff);
@@ -212,7 +212,11 @@ void principale(void) {
             bool aereo = controlla(&s);
             if (aereo && !era_aereo) s.volte++;   // conta una volta sola se resta attiva
             era_aereo = aereo;
-        } else era_aereo = false;
+            // Il segno di BT Switch vale finche' il Bluetooth e' spento. Se risulta acceso per due controlli di fila (l'overlay scrive
+            // il segno un attimo prima di spegnerlo), qualcuno l'ha riacceso in un altro modo: il segno e' vecchio e si toglie.
+            bt_acceso = s.bt_off && !aereo && R_SUCCEEDED(s.imp) && s.imp_bt == 1 ? bt_acceso + 1 : 0;
+            if (bt_acceso >= 2) { if (R_SUCCEEDED(CMD(g_sd, 1, .path = g_btoff))) s.bt_off = false; bt_acceso = 0; }
+        } else { era_aereo = false; bt_acceso = 0; }
         // Scrive sulla SD solo quando cambia qualcosa.
         if (primo || !uguali(&s, &prima)) { salva_stato(&s); primo = false; prima = s; }
         dormi(10 * SEC);
