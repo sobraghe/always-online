@@ -104,11 +104,16 @@ static Result tls_apri(Tls* t, const char* host) {
     if (R_FAILED(rc)) tls_chiudi(t);
     return rc;
 }
+static Tls s_t = { .fd = -1 }; static bool s_basta;
+void agg_interrompi(bool si) {
+    __atomic_store_n(&s_basta, si, __ATOMIC_SEQ_CST); int fd = __atomic_load_n(&s_t.fd, __ATOMIC_SEQ_CST);
+    if (si && fd >= 0) shutdown(fd, SHUT_RDWR);
+}
 
 // GET con al massimo 4 passaggi (GitHub rimanda i file a un altro server). Solo https.
 // In dati finiscono al massimo max byte; se la risposta e' piu' lunga o incompleta e' un errore.
 static Result scarica(const char* url0, u8* dati, size_t max, size_t* letti, void (*avanti)(int)) {
-    static char url[4096], testa[32768]; static Tls t;
+    static char url[4096], testa[32768]; Tls* const t = &s_t;
     if (strlen(url0) >= sizeof url) return ERR_LOCALE;
     strcpy(url, url0);
     for (int giro = 0; giro < 4; giro++) {
@@ -116,19 +121,20 @@ static Result scarica(const char* url0, u8* dati, size_t max, size_t* letti, voi
         char host[128]; const char* h = url + 8; size_t n = strcspn(h, "/?#:");
         if (!n || n >= sizeof host || h[n] != '/') return ERR_LOCALE;
         memcpy(host, h, n); host[n] = 0;
-        Result rc = tls_apri(&t, host); if (R_FAILED(rc)) return rc;
+        if (__atomic_load_n(&s_basta, __ATOMIC_SEQ_CST)) return ERR_LOCALE;
+        Result rc = tls_apri(t, host); if (R_FAILED(rc)) return rc;
         int m = snprintf(testa, sizeof testa, "GET %s HTTP/1.0\r\nHost: %s\r\nUser-Agent: Always-Online/" VERSIONE "\r\nAccept: */*\r\nConnection: close\r\n\r\n", h + n, host);
-        if (m < 0 || (size_t)m >= sizeof testa) { tls_chiudi(&t); return ERR_LOCALE; }
-        for (int s = 0; s < m && R_SUCCEEDED(rc);) { u32 w = 0; rc = sslConnectionWrite(&t.conn, testa + s, m - s, &w); if (R_SUCCEEDED(rc) && !w) rc = ERR_LOCALE; s += w; }
+        if (m < 0 || (size_t)m >= sizeof testa) { tls_chiudi(t); return ERR_LOCALE; }
+        for (int s = 0; s < m && R_SUCCEEDED(rc);) { u32 w = 0; rc = sslConnectionWrite(&t->conn, testa + s, m - s, &w); if (R_SUCCEEDED(rc) && !w) rc = ERR_LOCALE; s += w; }
         // intestazione
         size_t q = 0; char* corpo = NULL;
         while (R_SUCCEEDED(rc) && !corpo) {
             u32 r = 0; if (q >= sizeof testa - 1) { rc = ERR_LOCALE; break; }
-            rc = sslConnectionRead(&t.conn, testa + q, sizeof testa - 1 - q, &r);
+            rc = sslConnectionRead(&t->conn, testa + q, sizeof testa - 1 - q, &r);
             if (R_SUCCEEDED(rc) && !r) rc = ERR_LOCALE;
             if (R_SUCCEEDED(rc)) { q += r; testa[q] = 0; corpo = strstr(testa, "\r\n\r\n"); }
         }
-        if (R_FAILED(rc)) { tls_chiudi(&t); return rc; }
+        if (R_FAILED(rc)) { tls_chiudi(t); return rc; }
         *corpo = 0; corpo += 4;
         int stato = strncmp(testa, "HTTP/1.", 7) || strlen(testa) < 12 ? 0 : atoi(testa + 9);
         const char *luogo = NULL, *lung = NULL; bool a_pezzi = false; char* resto = strstr(testa, "\r\n");
@@ -142,19 +148,19 @@ static Result scarica(const char* url0, u8* dati, size_t max, size_t* letti, voi
         }
         if (stato == 301 || stato == 302 || stato == 303 || stato == 307 || stato == 308) {
             bool ok = luogo && strlen(luogo) < sizeof url; if (ok) strcpy(url, luogo);
-            tls_chiudi(&t); if (!ok) return ERR_LOCALE;
+            tls_chiudi(t); if (!ok) return ERR_LOCALE;
             continue;
         }
         size_t tot = lung ? strtoul(lung, NULL, 10) : 0;
-        if (stato != 200 || a_pezzi || !tot || tot > max) { tls_chiudi(&t); return stato && stato != 200 ? MAKERESULT(Module_HomebrewLoader, stato) : ERR_LOCALE; }
+        if (stato != 200 || a_pezzi || !tot || tot > max) { tls_chiudi(t); return stato && stato != 200 ? MAKERESULT(Module_HomebrewLoader, stato) : ERR_LOCALE; }
         size_t f = q - (corpo - testa); if (f > tot) f = tot;
         memcpy(dati, corpo, f);
         while (f < tot && R_SUCCEEDED(rc)) {
             u32 r = 0; size_t k = tot - f; if (k > 0x8000) k = 0x8000;
-            rc = sslConnectionRead(&t.conn, dati + f, k, &r); if (R_SUCCEEDED(rc) && !r) rc = ERR_LOCALE;
+            rc = sslConnectionRead(&t->conn, dati + f, k, &r); if (R_SUCCEEDED(rc) && !r) rc = ERR_LOCALE;
             f += r; if (avanti) avanti((int)(f * 100 / tot));
         }
-        tls_chiudi(&t); *letti = f; return rc;
+        tls_chiudi(t); *letti = f; return rc;
     }
     return ERR_LOCALE;
 }

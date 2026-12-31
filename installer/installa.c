@@ -135,6 +135,7 @@ bool beta_imposta(bool si) {
     if (!si) return cancella(DIR_CONF "/beta.txt");
     return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(DIR_CONF "/beta.txt", "", 0);
 }
+bool dopo_salva(const char* t) { return cartella("/config") && cartella(DIR_CONF) && scrivi_sicuro(FILE_DOPO, t, strlen(t)); }
 bool nro_sostituisci(const char* p, const void* dati, size_t n) { return strlen(p) < 190 && scrivi_sicuro(p, dati, n); }
 
 bool leggi_riga(const char* p, const char* inizio, char* out, size_t n) {

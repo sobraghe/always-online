@@ -8,6 +8,8 @@
 #include "lingue.h"
 #include "grafica.h"
 #include "aggiorna.h"
+#include "novita.h"
+#include <time.h>
 
 static bool in_esecuzione(void) {
     u64 pid = 0; Result rc = pmdmntInitialize(); if (R_FAILED(rc)) return false;
@@ -163,7 +165,16 @@ static void pulsante(int x, int y, int w, int h, u64 k, const char* nome, Colore
 }
 
 // --- schermate ----------------------------------------------------------------
-typedef enum { NORMALE, SCELTA, INSTALLATO, CONFERMA, TOLTO, BT, PAUSA_Q, AGG, ASPETTO } Fase;
+typedef enum { NORMALE, SCELTA, INSTALLATO, CONFERMA, TOLTO, BT, PAUSA_Q, AGG, ASPETTO, AVVISO_AGG } Fase;
+// Stato letto dalla scheda SD: si rilegge solo dopo un'azione, non a ogni ridisegno (il confronto dei file e' lento).
+static struct { bool letto, attivo, pausa, protetto, agente, menu, volte_c_e; int volte; StatoModulo modulo, bt; } g_stato;
+static void stato_leggi(void) {
+    char v[96]; if (g_stato.letto) return;
+    g_stato.letto = true; g_stato.modulo = modulo_stato(); g_stato.bt = bt_stato(); g_stato.attivo = in_esecuzione(); g_stato.pausa = modulo_in_pausa();
+    g_stato.protetto = modulo_protetto(); g_stato.agente = esiste(DIR_AGENTE "/exefs.nsp"); g_stato.menu = bt_menu_presente();
+    g_stato.volte_c_e = g_stato.attivo && (leggi_riga(FILE_STATO, "Airplane mode undone: ", v, sizeof v) || leggi_riga(VECCHIA_CONF "/stato.txt", "Modalita aereo annullata: ", v, sizeof v));
+    g_stato.volte = g_stato.volte_c_e ? atoi(v) : 0;
+}
 static Elenco g_elenco; static EsitoAgg g_agg = AGG_OK; static Result g_agg_rc = 0;
 static char g_nro[200] = "/switch/Always-Online.nro";
 
@@ -198,7 +209,7 @@ static Colore colore_bt(StatoModulo b) { return b == MODULO_OK ? C_VERDE : b == 
 static const char* testo_bt(StatoModulo b) { return b == MODULO_OK ? T(INSTALLATO) : b == MODULO_DIVERSO ? T(BT_VECCHIO) : T(BT_ASSENTE); }
 
 static void principale(const Avviso* a) {
-    StatoModulo s = modulo_stato(), b = bt_stato(); bool attivo = in_esecuzione(), pausa = modulo_in_pausa(), c_e = s != MODULO_ASSENTE; char v[96];
+    stato_leggi(); StatoModulo s = g_stato.modulo, b = g_stato.bt; bool attivo = g_stato.attivo, pausa = g_stato.pausa, c_e = s != MODULO_ASSENTE;
     bool riavvio = s == MODULO_OK && !attivo;
     testata("Always Online", true, true);
     // stato
@@ -210,12 +221,12 @@ static void principale(const Avviso* a) {
     blocco(158, 184, 312, 48, 20, 13, C_TENUE, false, !c_e ? (attivo ? T(TOLTO_ATTIVO) : T(ST_ASSENTE2)) : pausa ? T(ST_PAUSA2) : attivo ? T(ST_ATTIVO2) : T(FATTO2), true);
     int y = 244;
     voce(68, y, 400, T(S_SD), s == MODULO_OK ? T(INSTALLATO) : s == MODULO_ASSENTE ? T(ASSENTE) : s == MODULO_INCOMPLETO ? T(INCOMPLETO) : T(DIVERSO), s == MODULO_OK ? C_VERDE : s == MODULO_ASSENTE ? C_TESTO : C_GIALLO); y += 48;
-    if (attivo && (leggi_riga(FILE_STATO, "Airplane mode undone: ", v, sizeof v) || leggi_riga(VECCHIA_CONF "/stato.txt", "Modalita aereo annullata: ", v, sizeof v))) { char n[16]; snprintf(n, sizeof n, "%d", atoi(v)); voce(68, y, 400, T(S_VOLTE), n, C_TESTO); y += 48; }
-    if (c_e) { voce(68, y, 400, T(S_RIMOZIONE), modulo_protetto() ? T(PROTETTA) : T(LIBERA), C_TESTO); y += 48; }
+    if (g_stato.volte_c_e) { char n[16]; snprintf(n, sizeof n, "%d", g_stato.volte); voce(68, y, 400, T(S_VOLTE), n, C_TESTO); y += 48; }
+    if (c_e) { voce(68, y, 400, T(S_RIMOZIONE), g_stato.protetto ? T(PROTETTA) : T(LIBERA), C_TESTO); y += 48; }
     voce(68, y, 400, "BT Switch", testo_bt(b), colore_bt(b)); y += 48;
     char nota[640]; nota[0] = 0;
     if (c_e && !pausa) snprintf(nota, sizeof nota, "%s", T(AEREO));
-    if (!esiste(DIR_AGENTE "/exefs.nsp")) { size_t n = strlen(nota); snprintf(nota + n, sizeof nota - n, "%s%s %s %s", n ? "\n" : "", T(AGENTE1), T(AGENTE2), T(AGENTE3)); }
+    if (!g_stato.agente) { size_t n = strlen(nota); snprintf(nota + n, sizeof nota - n, "%s%s %s %s", n ? "\n" : "", T(AGENTE1), T(AGENTE2), T(AGENTE3)); }
     if (nota[0]) { int h = blocco(68, 0, 400, 616 - y, 20, 12, C_GIALLO, false, nota, false); blocco(68, 618 - h, 400, 616 - y, 20, 12, C_GIALLO, false, nota, true); }
     // pulsanti
     struct { u64 k; Icona i; const char *n, *d; bool p, x; } t[8]; int n = 0;
@@ -261,11 +272,11 @@ static void colonna_pulsanti(const Scelta* s, const Icona* ic, int n) {
     for (int i = 0; i < n; i++) tessera(868, 116 + i * 124, 372, 104, s[i].k, ic[i], s[i].t, NULL, s[i].c == C_PIENO, ic[i] == IC_CESTINO);
 }
 static void pagina_bt(int esito, const Avviso* a) {
-    StatoModulo b = bt_stato(); char p[1400]; int y = 144;
+    stato_leggi(); StatoModulo b = g_stato.bt; char p[1400]; int y = 144;
     testata("BT Switch", false, false); riquadro(40, 116, 800, 520, 22, C_CARTA);
     voce(68, y, 744, T(S_BT_SD), testo_bt(b), colore_bt(b)); y += 62; riquadro(68, y - 12, 744, 1, 0, C_LINEA);
-    char g[420] = ""; if (!bt_menu_presente()) snprintf(g, sizeof g, "%s", T(BT_MENU));
-    if (modulo_stato() == MODULO_DIVERSO) { size_t n = strlen(g); snprintf(g + n, sizeof g - n, "%s%s", n ? "\n" : "", T(BT_PRIMA)); }
+    char g[420] = ""; if (!g_stato.menu) snprintf(g, sizeof g, "%s", T(BT_MENU));
+    if (g_stato.modulo == MODULO_DIVERSO) { size_t n = strlen(g); snprintf(g + n, sizeof g - n, "%s%s", n ? "\n" : "", T(BT_PRIMA)); }
     int hg = g[0] ? blocco(68, 0, 744, 80, 21, 13, C_GIALLO, false, g, false) : 0;
     snprintf(p, sizeof p, "%s %s\n \n%s %s\n \n%s\n \n%s", T(BT_1), T(BT_2), T(BT_3), T(BT_4), T(BT_5), T(BT_6));
     blocco(68, y, 744, 610 - y - (hg ? hg + 12 : 0), 23, 13, C_TESTO, false, p, true);
@@ -332,8 +343,12 @@ static void schermo(Fase fase, int esito, const Avviso* a) {
     else if (fase == AGG) pagina_agg(a);
     else if (fase == ASPETTO) pagina_aspetto(a);
     else if (fase == CONFERMA) {
-        snprintf(p, sizeof p, "%s%s%s", T(TOGLI_INFO), modulo_protetto() ? "\n" : "", modulo_protetto() ? T(TOGLI_PIN) : "");
+        stato_leggi(); snprintf(p, sizeof p, "%s%s%s", T(TOGLI_INFO), g_stato.protetto ? "\n" : "", g_stato.protetto ? T(TOGLI_PIN) : "");
         finestra(T(TOGLI_Q), C_TESTO, p, (Scelta[]){ { K_B, T(ANNULLA), C_GRIGIO }, { K_X, T(X_SI), C_PERICOLO } }, 2, false, K_B, a);
+    } else if (fase == AVVISO_AGG) {
+        const Versione* v = aggiornamento(&g_elenco, beta_scelta()); bool beta = v == &g_elenco.beta; char t[64]; if (!v) { principale(a); return; }
+        snprintf(p, sizeof p, "%s: " VERSIONE "%s%s", T(S_AGG_QUI), beta ? "\n" : "", beta ? T(AGG_INFO2) : ""); snprintf(t, sizeof t, "%s %s", T(AGG_FAI), v->testo);
+        finestra(beta ? T(AGG_C_BETA) : T(AGG_C_E), C_TESTO, p, (Scelta[]){ { K_A, t, C_PIENO }, { K_B, T(DOPO), C_GRIGIO } }, 2, true, K_B, a);
     } else if (fase == PAUSA_Q) {
         u32 cifre = 0; bool senza = R_SUCCEEDED(lunghezza_pin(&cifre)) && !cifre;
         snprintf(p, sizeof p, "%s\n%s", T(PAUSA_INFO), senza ? T(PAUSA_LIBERA) : T(TOGLI_PIN));
@@ -374,6 +389,13 @@ static void sposta(int dx, int dy) {
     g_fuoco = k;
 }
 
+// "Piu' tardi" vale un giorno per quella versione. Una versione ancora piu' nuova si propone subito.
+long long __attribute__((noinline)) ora_adesso(void) { return (long long)time(NULL); }
+static bool rimandata(const Versione* v) {
+    char t[64]; size_t n = strlen(v->testo); if (!leggi_riga(FILE_DOPO, "", t, sizeof t) || strncmp(t, v->testo, n) || t[n] != ' ') return false;
+    long long d = ora_adesso() - strtoll(t + n + 1, NULL, 10); return d >= 0 && d < 24 * 3600;
+}
+
 int main(int argc, char** argv) {
     // Il percorso di questo file, per poterlo sostituire con una versione nuova.
     if (argc > 0 && argv[0] && !strncmp(argv[0], "sdmc:/", 6) && strlen(argv[0] + 5) < sizeof g_nro && esiste(argv[0] + 5)) strcpy(g_nro, argv[0] + 5);
@@ -382,7 +404,7 @@ int main(int argc, char** argv) {
     scegli_lingua(); scegli_tema(); padConfigureInput(1, HidNpadStyleSet_NpadStandard);
     PadState pad; padInitializeDefault(&pad);
     Fase fase = NORMALE; int esito = 0; bool cambia = true; Avviso err = { -1, "" }; Errore e = { ERR_NESSUNO, 0 };
-    Fase prima = NORMALE;
+    Fase prima = NORMALE; static Elenco nuovo; bool da_dire = false; novita_avvia();
     while (appletMainLoop()) {
         if (fase != prima) { g_fuoco = 0; prima = fase; cambia = true; }
         if (cambia) {
@@ -398,6 +420,23 @@ int main(int argc, char** argv) {
         k |= tocco(&cambia); if (k & ~(u64)(HidNpadButton_AnyLeft | HidNpadButton_AnyRight | HidNpadButton_AnyUp | HidNpadButton_AnyDown)) g_attendi = true;
         if (k & HidNpadButton_Plus) break;
         bool reb = false;
+        if (k & ~(u64)(HidNpadButton_Minus | HidNpadButton_AnyLeft | HidNpadButton_AnyRight | HidNpadButton_AnyUp | HidNpadButton_AnyDown)) g_stato.letto = false;
+        // Una versione nuova si annuncia solo sulla schermata principale e mai mentre si preme qualcosa.
+        if (novita_pronta(&nuovo)) da_dire = true;
+        if (da_dire && fase == NORMALE && err.testo < 0 && !g_premuto && !k) {
+            const Versione* v = aggiornamento(&nuovo, beta_scelta()); da_dire = false;
+            if (v && !rimandata(v)) { g_elenco = nuovo; g_agg = AGG_OK; fase = AVVISO_AGG; g_attendi = true; mostra(); continue; }
+        }
+        if (fase == AVVISO_AGG) {
+            if (k & HidNpadButton_A) fase = AGG;                  // e la scarica qui sotto
+            else {
+                if (k & HidNpadButton_B) {
+                    char t[64]; const Versione* v = aggiornamento(&g_elenco, beta_scelta()); snprintf(t, sizeof t, "%s %lld\n", v ? v->testo : "-", ora_adesso());
+                    dopo_salva(t); fase = NORMALE; cambia = true;
+                }
+                mostra(); continue;
+            }
+        }
         if (k & HidNpadButton_Minus) { g_lingua = (g_lingua + 1) % N_LINGUE; lingua_salva(k_codici[g_lingua]); cambia = true; }
         if (fase == ASPETTO) {
             int s = g_scelta, t = g_tinta;
@@ -438,7 +477,7 @@ int main(int argc, char** argv) {
                 else if ((k & HidNpadButton_A) && !v) controlla = true;
                 else if (k & HidNpadButton_A) {
                     err.testo = -1; cambia = true;
-                    g_agg = agg_scarica(v, g_nro, percento, &g_agg_rc);
+                    novita_ferma(); g_agg = agg_scarica(v, g_nro, percento, &g_agg_rc);
                     if (g_agg == AGG_OK) {
                         // Riparte subito con la versione nuova, se chi lo ha avviato lo permette.
                         static char p[210], arg[214]; snprintf(p, sizeof p, "sdmc:%s", g_nro); snprintf(arg, sizeof arg, "\"%s\"", p);
@@ -450,7 +489,7 @@ int main(int argc, char** argv) {
                 }
             }
             if (controlla) {
-                attesa(T(AGG_CERCO), -1);
+                attesa(T(AGG_CERCO), -1); da_dire = false; novita_ferma();
                 fase = AGG; err.testo = -1; cambia = true; g_agg = agg_controlla(&g_elenco, &g_agg_rc);
                 if (g_agg != AGG_OK) avviso_agg(&err, g_agg, g_agg_rc);
             }
@@ -505,5 +544,5 @@ int main(int argc, char** argv) {
         }
         mostra();
     }
-    grafica_chiudi(); return 0;
+    novita_ferma(); grafica_chiudi(); return 0;
 }

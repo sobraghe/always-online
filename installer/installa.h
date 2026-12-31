@@ -43,5 +43,7 @@ bool lingua_salva(const char* codice);
 bool tema_salva(const char* tema);
 bool beta_scelta(void);                 // chi vuole provare le versioni beta lo sceglie
 bool beta_imposta(bool si);
+#define FILE_DOPO DIR_CONF "/later.txt"
+bool dopo_salva(const char* testo);     // versione rimandata e quando
 bool nro_sostituisci(const char* percorso, const void* dati, size_t n);
 bool leggi_riga(const char* percorso, const char* inizio, char* out, size_t n);

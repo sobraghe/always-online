@@ -5,7 +5,7 @@ NOMI=dict(it='Italiano',en='English',fr='Français',de='Deutsch',es='Español',p
 T={}
 def t(k,*v):
     assert len(v)==7,(k,len(v)); T[k]=v
-t('TITOLO','ALWAYS ONLINE - installatore 0.9.1','ALWAYS ONLINE - installer 0.9.1','ALWAYS ONLINE - installateur 0.9.1','ALWAYS ONLINE - Installationsprogramm 0.9.1','ALWAYS ONLINE - instalador 0.9.1','ALWAYS ONLINE - instalador 0.9.1','ALWAYS ONLINE - installatieprogramma 0.9.1')
+t('TITOLO','ALWAYS ONLINE - installatore 0.10.0-beta.1','ALWAYS ONLINE - installer 0.10.0-beta.1','ALWAYS ONLINE - installateur 0.10.0-beta.1','ALWAYS ONLINE - Installationsprogramm 0.10.0-beta.1','ALWAYS ONLINE - instalador 0.10.0-beta.1','ALWAYS ONLINE - instalador 0.10.0-beta.1','ALWAYS ONLINE - installatieprogramma 0.10.0-beta.1')
 t('SD','Modulo sulla SD:','Module on the SD card:','Module sur la carte SD :','Modul auf der SD-Karte:','Módulo en la tarjeta SD:','Módulo no cartão SD:','Module op de SD-kaart:')
 t('INSTALLATO','installato','installed','installé','installiert','instalado','instalado','geïnstalleerd')
 t('ASSENTE','non installato','not installed','non installé','nicht installiert','no instalado','não instalado','niet geïnstalleerd')
@@ -72,7 +72,8 @@ t('AGG_QUI','Versione in uso:','This version:','Version utilisée :','Diese Vers
 t('AGG_STABILE','Versione stabile:','Stable version:','Version stable :','Stabile Version:','Versión estable:','Versão estável:','Stabiele versie:')
 t('AGG_BETA','Versione beta:','Beta version:','Version bêta :','Beta-Version:','Versión beta:','Versão beta:','Bètaversie:')
 t('AGG_NESSUNA','nessuna','none','aucune','keine','ninguna','nenhuma','geen')
-t('AGG_INFO1','Si collega a GitHub solo quando apri questa pagina o aggiorni.','It connects to GitHub only when you open this page or update.','Se connecte à GitHub seulement ici ou lors d\'une mise à jour.','Verbindet sich nur auf dieser Seite mit GitHub.','Se conecta a GitHub solo al abrir esta página o al actualizar.','Liga-se ao GitHub só ao abrir esta página ou ao atualizar.','Maakt alleen op deze pagina verbinding met GitHub.')
+t('AGG_INFO1','Si collega a GitHub solo per cercare versioni nuove e per aggiornare.','It connects to GitHub only to look for new versions and to update.','Se connecte à GitHub seulement pour chercher les nouvelles versions et se mettre à jour.','Verbindet sich nur mit GitHub, um neue Versionen zu suchen und zu laden.','Se conecta a GitHub solo para buscar versiones nuevas y actualizar.','Liga-se ao GitHub só para procurar versões novas e atualizar.','Maakt alleen verbinding met GitHub om nieuwe versies te zoeken en bij te werken.')
+t('DOPO','Più tardi','Later','Plus tard','Später','Más tarde','Mais tarde','Later')
 t('AGG_INFO2','Le beta sono versioni ancora da provare: possono avere difetti.','Betas are versions still being tested: they may have bugs.','Les bêtas sont encore en test : elles peuvent avoir des défauts.','Betas werden noch getestet und können Fehler enthalten.','Las betas aún se están probando: pueden tener fallos.','As betas ainda estão em teste: podem ter falhas.','Bèta\'s worden nog getest en kunnen fouten bevatten.')
 t('AGG_NIENTE','Non ci sono aggiornamenti.','You are up to date.','Aucune mise à jour.','Keine Updates vorhanden.','No hay actualizaciones.','Não há atualizações.','Er zijn geen updates.')
 t('AGG_C_E','C\'è una versione nuova.','A new version is available.','Une nouvelle version est disponible.','Eine neue Version ist verfügbar.','Hay una versión nueva.','Há uma versão nova.','Er is een nieuwe versie.')

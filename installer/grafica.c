@@ -17,7 +17,8 @@ static Framebuffer g_fb; static u32* g_px; static u32 g_passo; static bool g_ok;
 static stbtt_fontinfo g_font; static int g_su, g_giu;
 
 static u32* pixel(void) { if (!g_px) { g_px = framebufferBegin(&g_fb, &g_passo); g_passo /= 4; } return g_px; }
-void mostra(void) { pixel(); framebufferEnd(&g_fb); g_px = NULL; }
+// Se non e' stato disegnato niente non si ricopia lo schermo: si aspetta e basta, e la console non si scalda per nulla.
+void mostra(void) { if (!g_px) { svcSleepThread(16000000); return; } framebufferEnd(&g_fb); g_px = NULL; }
 
 bool grafica_avvia(void) {
     PlFontData f; if (R_FAILED(plInitialize(PlServiceType_User))) return false;
@@ -35,7 +36,7 @@ static inline void punto(int x, int y, Colore c, int a) {          // a = 0..255
     if (a <= 0 || (unsigned)x >= W || (unsigned)y >= H) return;
     u32* p = pixel() + (u32)y * g_passo + x; if (a >= 255) { *p = c; return; }
     u32 d = *p, r = 0xff000000u;
-    for (int s = 0; s < 24; s += 8) { int v = d >> s & 255, n = c >> s & 255; r |= (u32)(v + ((n - v) * a + 127) / 255) << s; }
+    for (int s = 0; s < 24; s += 8) { int v = d >> s & 255, n = c >> s & 255; int q = v * 255 + (n - v) * a + 128; r |= (u32)((q + (q >> 8)) >> 8) << s; }
     *p = r;
 }
 static inline int copri(float d) { return d <= -0.5f ? 255 : d >= 0.5f ? 0 : (int)((0.5f - d) * 255.f); }   // d = distanza dal bordo
@@ -80,20 +81,28 @@ static void arco(float cx, float cy, float rx, float ry, float da, float a, int 
         px = x; py = y;
     }
 }
-static void tratti(float ox, float oy, float lato, float grosso, Colore c) {
-    float k = lato / 24.f;
-    for (int j = (int)oy - 2; j < oy + lato + 2; j++) for (int i = (int)ox - 2; i < ox + lato + 2; i++) {
+// Le forme gia' calcolate, una per icona e misura: calcolarle costa, ricopiarle no.
+typedef struct { int id, l, x, y; u8* a; } Forma;
+static Forma g_forme[48]; static int g_n_forme;
+static void timbra(const Forma* f, int cx, int cy, Colore c) {
+    int n = f->l + 4; const u8* a = f->a; for (int j = 0; j < n; j++) for (int i = 0; i < n; i++, a++) if (*a) punto(cx + f->x + i, cy + f->y + j, c, *a);
+}
+static void tratti(float ox, float oy, float lato, float grosso, Colore c, Forma* f) {
+    float k = lato / 24.f; u8* a = f ? f->a : NULL;
+    int y0 = (int)floorf(oy) - 2, x0 = (int)floorf(ox) - 2, n2 = (int)lato + 4;
+    for (int j = y0; j < y0 + n2; j++) for (int i = x0; i < x0 + n2; i++) {
         float px = (i + .5f - ox) / k, py = (j + .5f - oy) / k, m = 1e9f;
         for (int n = 0; n < g_nt; n++) {
             const Tratto* t = &g_t[n]; float dx = t->x1 - t->x0, dy = t->y1 - t->y0, l = dx * dx + dy * dy;
             float u = l > 0 ? ((px - t->x0) * dx + (py - t->y0) * dy) / l : 0; u = u < 0 ? 0 : u > 1 ? 1 : u;
             float ex = px - t->x0 - u * dx, ey = py - t->y0 - u * dy, q = ex * ex + ey * ey; if (q < m) m = q;
         }
-        punto(i, j, c, copri((sqrtf(m) - grosso / 2) * k));
+        int q = copri((sqrtf(m) - grosso / 2) * k); if (a) *a++ = q; else punto(i, j, c, q);
     }
     g_nt = 0;
 }
 void icona(Icona i, int cx, int cy, int lato, Colore c) {
+    for (int n = 0; n < g_n_forme; n++) if (g_forme[n].id == (int)i && g_forme[n].l == lato) { timbra(&g_forme[n], cx, cy, c); return; }
     switch (i) {
         case IC_PAUSA: SPEZZATA(9, 5, 9, 19); SPEZZATA(15, 5, 15, 19); break;
         case IC_RIPRENDI: SPEZZATA(8, 5, 19, 12, 8, 19, 8, 5); break;
@@ -110,7 +119,9 @@ void icona(Icona i, int cx, int cy, int lato, Colore c) {
         case IC_TEMA: arco(12, 12, 9, 9, 0, 360, 28); SPEZZATA(12, 3, 12, 21); SPEZZATA(13.8f, 4.5f, 13.8f, 19.5f); SPEZZATA(15.6f, 5, 15.6f, 19); SPEZZATA(17.4f, 6.5f, 17.4f, 17.5f); SPEZZATA(19, 8, 19, 16); break;
         case IC_RADIO: arco(12, 19, 14, 14, -138, -42, 14); arco(12, 19, 9, 9, -138, -42, 12); arco(12, 19, 4.3f, 4.3f, -138, -42, 8); break;
     }
-    tratti(cx - lato / 2.f, cy - lato / 2.f, lato, 2.f, c);
+    Forma* f = NULL; u8* a = g_n_forme < 48 ? malloc((lato + 4) * (lato + 4)) : NULL;
+    if (a) { f = &g_forme[g_n_forme++]; *f = (Forma){ i, lato, (int)floorf(-lato / 2.f) - 2, (int)floorf(-lato / 2.f) - 2, a }; }
+    tratti(cx - lato / 2.f, cy - lato / 2.f, lato, 2.f, c, f); if (f) timbra(f, cx, cy, c);
 }
 void logo(int x, int y, int l) {
     riquadro(x, y, l, l, l / 5, RGB(230, 0, 18)); icona(IC_RADIO, x + l / 2, y + l / 2 - l / 16, l * 13 / 16, RGB(255, 255, 255));
@@ -118,7 +129,7 @@ void logo(int x, int y, int l) {
 }
 
 // --- testo (UTF-8) ---------------------------------------------------------------
-typedef struct { u32 chiave; int w, h, x, y, avanti; u8* b; } Glifo;
+typedef struct { u32 chiave; int w, h, x, y, avanti; u8* b; bool fatto; } Glifo;   // il disegno si prepara solo quando serve
 static Glifo g_glifi[4096]; static int g_n_glifi;
 static int leggi_utf8(const char** p) {
     const u8* s = (const u8*)*p; int c = *s, n = c < 0x80 ? 0 : (c & 0xe0) == 0xc0 ? 1 : (c & 0xf0) == 0xe0 ? 2 : (c & 0xf8) == 0xf0 ? 3 : 0;
@@ -135,8 +146,7 @@ static Glifo* glifo(int c, int alt) {
         Glifo* g = &g_glifi[i];
         if (g->chiave == k) return g;
         if (!g->chiave) {
-            float s = scala(alt); int a, l; g->chiave = k; g_n_glifi++; stbtt_GetCodepointHMetrics(&g_font, c, &a, &l); g->avanti = (int)(a * s * 64.f);
-            g->b = stbtt_GetCodepointBitmap(&g_font, s, s, c, &g->w, &g->h, &g->x, &g->y); return g;
+            float s = scala(alt); int a, l; g->chiave = k; g_n_glifi++; stbtt_GetCodepointHMetrics(&g_font, c, &a, &l); g->avanti = (int)(a * s * 64.f); return g;
         }
     }
     return NULL;
@@ -147,13 +157,14 @@ static int misura(const char* t, const char* fine, int alt, bool grosso) {
 }
 int larghezza(const char* t, int alt, bool grosso) { return misura(t, t + strlen(t), alt, grosso); }
 static void scrivi(int x0, int y, int alt, Colore c, bool grosso, const char* t, const char* fine) {
-    int x = x0 << 6, base = y + (int)(g_su * scala(alt) + .5f);
+    int x = x0 << 6, base = y + (int)(g_su * scala(alt) + .5f); const float s = scala(alt);
     while (t < fine && *t) {
-        Glifo* g = glifo(leggi_utf8(&t), alt); if (!g) continue;
-        if (g->b) for (int j = 0; j < g->h; j++) for (int i = 0; i < g->w + (grosso ? 1 : 0); i++) {
+        int k = leggi_utf8(&t); Glifo* g = glifo(k, alt); if (!g) continue;
+        if (!g->fatto) { g->fatto = true; g->b = stbtt_GetCodepointBitmap(&g_font, s, s, k, &g->w, &g->h, &g->x, &g->y); }
+        if (g->b) for (int j = 0; j < g->h; j++) {
+            const u8* r = g->b + j * g->w; int px = (x >> 6) + g->x, py = base + g->y + j, prima = 0;
             // Il carattere di sistema ha un solo peso: il grassetto si ottiene allargando di un punto.
-            int a = i < g->w ? g->b[j * g->w + i] : 0; if (grosso && i) { a += g->b[j * g->w + i - 1]; if (a > 255) a = 255; }
-            punto((x >> 6) + g->x + i, base + g->y + j, c, a);
+            for (int i = 0; i < g->w + grosso; i++) { int q = i < g->w ? r[i] : 0, a = grosso ? q + prima : q; prima = q; if (a) punto(px + i, py, c, a > 255 ? 255 : a); }
         }
         x += g->avanti + (grosso ? 48 : 0);
     }

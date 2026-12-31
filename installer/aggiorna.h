@@ -17,4 +17,5 @@ typedef enum { AGG_OK, AGG_SENZA_RETE, AGG_SERVER, AGG_ELENCO, AGG_FILE, AGG_SCR
 bool elenco_leggi(char* testo, Elenco* e);                       // modifica il testo
 const Versione* aggiornamento(const Elenco* e, bool beta);       // NULL = niente di piu' recente
 EsitoAgg agg_controlla(Elenco* e, Result* rc);
+void agg_interrompi(bool si);                                    // da un altro thread: chiude il collegamento in corso
 EsitoAgg agg_scarica(const Versione* v, const char* percorso_nro, void (*avanti)(int per_cento), Result* rc);
