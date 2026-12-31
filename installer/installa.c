@@ -67,6 +67,9 @@ static bool converti(Errore* e) {
 
 bool modulo_installa(Errore* e) {
     if (!esiste("/atmosphere")) { *e = (Errore){ ERR_ATMOSPHERE, 0 }; return false; }
+    // Su un'installazione da zero una pausa rimasta da prima non vale piu'. Si toglie qui e non quando si disinstalla:
+    // fino al riavvio il modulo e' ancora in funzione, e prima di un volo deve restare in pausa.
+    if (modulo_stato() == MODULO_ASSENTE && !modulo_pausa(false, e)) return false;
     const char* c[] = { "/atmosphere/contents", DIR_MODULO, DIR_MODULO "/flags", "/config", DIR_CONF };
     for (size_t i = 0; i < sizeof c / sizeof *c; i++) if (!cartella(c[i])) { *e = (Errore){ ERR_CREA, c[i] }; return false; }
     // boot2.flag per ultimo: finche' manca, il modulo non viene avviato.

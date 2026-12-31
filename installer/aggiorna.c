@@ -14,17 +14,22 @@
 #define DIM_MAX (8u << 20)
 
 // --- elenco delle versioni ------------------------------------------------------
-static bool versione_leggi(const char* s, int v[3]) {
-    for (int i = 0; i < 3; i++) {
+#define STABILE 10000                                        // quarto numero: quello della beta, o questo se e' definitiva
+static bool versione_leggi(const char* s, int v[4]) {
+    v[3] = STABILE;
+    for (int i = 0; i < 4; i++) {
         if (*s < '0' || *s > '9') return false;
         int n = 0, c = 0;
         while (*s >= '0' && *s <= '9') { n = n * 10 + (*s++ - '0'); if (++c > 4) return false; }
         v[i] = n;
-        if (*s++ != (i < 2 ? '.' : 0)) return false;
+        if (i < 2) { if (*s++ != '.') return false; continue; }
+        if (!*s) return i == 2 || n > 0;
+        if (i == 3 || strncmp(s, "-beta.", 6)) return false;
+        s += 6;
     }
-    return true;
+    return false;
 }
-static int confronta(const int a[3], const int b[3]) { for (int i = 0; i < 3; i++) if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1; return 0; }
+static int confronta(const int a[4], const int b[4]) { for (int i = 0; i < 4; i++) if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1; return 0; }
 static int cifra(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1; }
 
 bool elenco_leggi(char* t, Elenco* e) {
@@ -35,7 +40,7 @@ bool elenco_leggi(char* t, Elenco* e) {
         if (*riga == '#') continue;
         for (char* x = strtok_r(riga, " \t", &p); x && n < 4; x = strtok_r(NULL, " \t", &p)) c[n++] = x;
         if (n < 4) continue;
-        Versione* v = !strcmp(c[0], "stable") ? &e->stabile : !strcmp(c[0], "beta") ? &e->beta : NULL;
+        Versione* v = !strcmp(c[0], "stable") ? &e->stabile : !strcmp(c[0], "beta") || !strcmp(c[0], "preview") ? &e->beta : NULL;
         if (!v) continue;
         Versione w = { 0 }; char* fine;
         if (strlen(c[1]) >= sizeof w.testo || !versione_leggi(c[1], w.v)) return false;
@@ -44,13 +49,13 @@ bool elenco_leggi(char* t, Elenco* e) {
         w.dim = d;
         if (strlen(c[3]) != 64) return false;
         for (int i = 0; i < 32; i++) { int a = cifra(c[3][i * 2]), b = cifra(c[3][i * 2 + 1]); if (a < 0 || b < 0) return false; w.sha[i] = a << 4 | b; }
-        w.c_e = true; *v = w;
+        w.c_e = true; if (v != &e->beta || !v->c_e || confronta(w.v, v->v) > 0) *v = w;
     }
     return e->stabile.c_e;
 }
 
 const Versione* aggiornamento(const Elenco* e, bool beta) {
-    int qui[3]; if (!versione_leggi(VERSIONE, qui)) return NULL;
+    int qui[4]; if (!versione_leggi(VERSIONE, qui)) return NULL;
     const Versione* m = NULL;
     if (e->stabile.c_e && confronta(e->stabile.v, qui) > 0) m = &e->stabile;
     if (beta && e->beta.c_e && confronta(e->beta.v, m ? m->v : qui) > 0) m = &e->beta;

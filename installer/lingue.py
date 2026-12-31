@@ -5,7 +5,7 @@ NOMI=dict(it='Italiano',en='English',fr='Français',de='Deutsch',es='Español',p
 T={}
 def t(k,*v):
     assert len(v)==7,(k,len(v)); T[k]=v
-t('TITOLO','ALWAYS ONLINE - installatore 0.9.0','ALWAYS ONLINE - installer 0.9.0','ALWAYS ONLINE - installateur 0.9.0','ALWAYS ONLINE - Installationsprogramm 0.9.0','ALWAYS ONLINE - instalador 0.9.0','ALWAYS ONLINE - instalador 0.9.0','ALWAYS ONLINE - installatieprogramma 0.9.0')
+t('TITOLO','ALWAYS ONLINE - installatore 0.9.1','ALWAYS ONLINE - installer 0.9.1','ALWAYS ONLINE - installateur 0.9.1','ALWAYS ONLINE - Installationsprogramm 0.9.1','ALWAYS ONLINE - instalador 0.9.1','ALWAYS ONLINE - instalador 0.9.1','ALWAYS ONLINE - installatieprogramma 0.9.1')
 t('SD','Modulo sulla SD:','Module on the SD card:','Module sur la carte SD :','Modul auf der SD-Karte:','Módulo en la tarjeta SD:','Módulo no cartão SD:','Module op de SD-kaart:')
 t('INSTALLATO','installato','installed','installé','installiert','instalado','instalado','geïnstalleerd')
 t('ASSENTE','non installato','not installed','non installé','nicht installiert','no instalado','não instalado','niet geïnstalleerd')
@@ -137,7 +137,7 @@ assert usate-{'##k','k'}<=set(T),usate-set(T)
 if set(T)-usate-{'TITOLO'}: print('testi non usati:',sorted(set(T)-usate-{'TITOLO'}))
 with open('lingue.h','w') as f:
     f.write('// Generato da lingue.py: non modificare a mano\n#pragma once\nenum { '+', '.join('L_'+l.upper() for l in L)+', N_LINGUE };\n')
-    f.write('#define VERSIONE "%s"\n'%re.search(r'\d+\.\d+\.\d+',T['TITOLO'][0])[0])
+    f.write('#define VERSIONE "%s"\n'%re.search(r'\d+\.\d+\.\d+(-beta\.\d+)?',T['TITOLO'][0])[0])
     f.write('enum { '+', '.join('T_'+k for k in T)+', N_TESTI };\n')
     f.write('static const char* const k_codici[N_LINGUE] = { '+', '.join('"%s"'%l for l in L)+' };\nstatic const char* const k_nomi[N_LINGUE] = { '+', '.join(cs(NOMI[l]) for l in L)+' };\n')
     f.write('static const char* const k_testi[N_LINGUE][N_TESTI] = {\n')
