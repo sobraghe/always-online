@@ -94,7 +94,7 @@ Spegnila, metti la SD in un computer e cancella la cartella `atmosphere/contents
 
 Il modulo ha uno stack di 16 KB, non usa memoria dinamica e dorme fra un controllo e l'altro. Chiede a `nifm` se la comunicazione senza fili è attiva e, se serve, la riaccende; `set:sys` ripristina le impostazioni salvate e `btm:sys` riaccende la radio Bluetooth.
 
-Quando BT Switch spegne il Bluetooth lascia un file, `config/bt-switch/bluetooth_off.txt`. Finché esiste, Always Online ripristina il Wi-Fi ma non il Bluetooth.
+Quando BT Switch spegne il Bluetooth lascia un file, `config/bt-switch/bluetooth_off.txt`. Finché esiste, Always Online ripristina il Wi-Fi ma non il Bluetooth. Se il Bluetooth risulta di nuovo acceso, il modulo cancella quel file.
 
 Scrive solo file sulla SD e cambia solo quelle impostazioni senza fili. Il modulo non si collega a nessun server. L'installer si collega a GitHub solo quando apri la pagina Aggiornamenti: legge `updates.txt` da questo repository e, se scegli di aggiornare, scarica il file nuovo e ne controlla dimensione e SHA-256 prima di sostituirsi. Niente raccoglie dati.
 

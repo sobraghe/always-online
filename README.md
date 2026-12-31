@@ -94,9 +94,9 @@ Turn it off, put the SD card in a computer and delete the folder `atmosphere/con
 
 The module has a 16 KB stack, uses no heap and sleeps between checks. It asks `nifm` whether wireless communication is on, and turns it back on when needed; `set:sys` restores the saved settings and `btm:sys` turns the Bluetooth radio back on.
 
-When BT Switch turns Bluetooth off it leaves a marker file, `config/bt-switch/bluetooth_off.txt`. While it exists, Always Online restores Wi-Fi but not Bluetooth.
+When BT Switch turns Bluetooth off it leaves a marker file, `config/bt-switch/bluetooth_off.txt`. While it exists, Always Online restores Wi-Fi but not Bluetooth. If Bluetooth turns out to be on again, the module deletes the marker.
 
-It only writes files to the SD card and changes those wireless settings. The module does not connect to any server. The installer connects to GitHub only when you open the Updates page: it reads `updates.txt` from this repository and, if you choose to update, downloads the new file and checks its size and SHA-256 before replacing itself. Nothing collects data.
+It only writes files to the SD card and changes those wireless settings. Of the console's storage, the module only asks for access to the SD card. The module does not connect to any server. The installer connects to GitHub only when you open the Updates page: it reads `updates.txt` from this repository and, if you choose to update, downloads the new file and checks its size and SHA-256 before replacing itself. Nothing collects data.
 
 ## Build
 
